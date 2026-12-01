@@ -341,7 +341,7 @@
         const vEmi = document.getElementById('video-emision');
         const vFin = document.getElementById('video-finalizada');
 
-       vAll.src = baseUrl + '1.mp4';
+        vAll.src = baseUrl + '1.mp4';
         vEmi.src = baseUrl + '1.mp4';
         vFin.src = baseUrl + '1.mp4';
 
@@ -386,8 +386,7 @@
             { id: 'ellaberintodelasmariposas', title: 'El laberinto de las mariposas', status: 'emision', episodes: 3, link: 'https://t.me/+VuR1C9F1Kzg2ZjE5', poster: baseUrl + 'ELLABERINTO.jpg' },
 
             // Series finalizadas / completas
-            { id: 'sahipsizler2', title: 'Sahipsizler T2', status: 'finalizada', episodes: 23, link: 'https://t.me/+-EvEACEXRLNmMDQx', poster: baseUrl + 'SIL2.jpg' }
-        ];
+            { id: 'sahipsizler2', title: 'Sahipsizler T2', status: 'finalizada', episodes: 23, link: 'https://t.me/+-EvEACEXRLNmMDQx', poster: baseUrl + 'SIL2.jpg' },
             { id: 'carpinti', title: 'Carpinti', status: 'finalizada', episodes: 13, link: 'https://t.me/+ANwVy_DsbKllNTgx', poster: baseUrl + 'carpinti.jpg' },
 
             // Series completas / finalizadas al final
@@ -596,36 +595,30 @@
                 if (!adFinished) {
                     adFinished = true;
                     isAdPlaying = false;
-                    statusText.innerText = '✅ ¡Anuncio finalizado!';
+                    if (chapterHardTimeout) {
+                        clearTimeout(chapterHardTimeout);
+                        chapterHardTimeout = null;
+                    }
+                    statusText.innerText = `✅ Capítulo ${episode} listo para abrir.`;
                     verEpBtn.style.display = 'block';
                 }
             };
 
-            // Temporizador de seguridad de 31 segundos exactos
             chapterHardTimeout = setTimeout(showButtonState, 31000);
 
             if (AdController && typeof AdController.show === "function") {
-                try {
-                    AdController.show()
-                        .then(() => {
-                            clearTimeout(chapterHardTimeout);
-                            showButtonState();
-                        })
-                        .catch(() => {
-                            clearTimeout(chapterHardTimeout);
-                            showButtonState();
-                        });
-                } catch (err) {
-                    clearTimeout(chapterHardTimeout);
-                    showButtonState();
-                }
+                AdController.show()
+                    .then(() => {
+                        showButtonState();
+                    })
+                    .catch(() => {
+                        showButtonState();
+                    });
             } else {
-                clearTimeout(chapterHardTimeout);
-                setTimeout(showButtonState, 1000);
+                showButtonState();
             }
         }
 
-        switchBgVideo('all');
         renderSeries();
     </script>
 </body>
