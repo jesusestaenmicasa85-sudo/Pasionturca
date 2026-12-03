@@ -283,6 +283,10 @@
         let isAdPlaying = false;
 
         function openExternalTarget(targetUrl) {
+            if (!targetUrl || targetUrl === "https://t.me/+" || targetUrl === "https://t.me/") {
+                alert("Esta serie aún no tiene un enlace de Telegram configurado.");
+                return;
+            }
             if (tg && typeof tg.openTelegramLink === "function" && targetUrl.includes("t.me/")) {
                 tg.openTelegramLink(targetUrl);
             } else {
@@ -366,8 +370,8 @@
             { id: 'tasacakbudeniz2', title: 'Tusacak bu deniz T2', status: 'emision', episodes: 9, link: 'https://t.me/+lEYenuKLJztkNjBh', poster: baseUrl + 'tasacakbudeniz2.jpg' },
             { id: 'gullergunahlar', title: 'Güller ve Günahlar 2', status: 'emision', episodes: 11, link: 'https://t.me/+sgrRg_6eJokzYjJh', poster: baseUrl + 'gullervegunahlar2.jpg' },
             { id: 'sasazyaz', title: 'Sasaz Yaz', status: 'emision', episodes: 1, link: 'https://t.me/+LAidpp0-2gBiM2Mx', poster: baseUrl + 'yaz.jpg' },
-            { id: 'yeralti2', title: 'Yeralti T2', status: 'emision', episodes: 9, link: 'https://t.me/+pi35KULn2tthNDIx', poster: baseUrl + 'yeralti2.jpg' },
-            { id: 'anneyarisi', title: 'Anne Yarisi', status: 'emision', episodes: 10, link: 'https://t.me/+gfxdm3nRBQpkMmMx', poster: baseUrl + 'anneyarisi.jpg' },
+            { id: 'yeralti2', title: 'Yeralti T2', status: 'emision', episodes: 8, link: 'https://t.me/+pi35KULn2tthNDIx', poster: baseUrl + 'yeralti2.jpg' },
+            { id: 'anneyarisi', title: 'Anne Yarisi', status: 'emision', episodes: 9, link: 'https://t.me/+gfxdm3nRBQpkMmMx', poster: baseUrl + 'anneyarisi.jpg' },
             { id: 'daha17', title: 'DAHA17 T1', status: 'emision', episodes: 27, link: 'https://t.me/+8byaYGNbIDpmMTY5', poster: baseUrl + 'daha17.jpg' },
 
             // Serie nueva agregada
@@ -382,7 +386,7 @@
             { id: 'baskalarininhayati', title: 'Başkalarının Hayatı', status: 'emision', episodes: 9, link: 'https://t.me/+EyUPG22tFMBjNjg5', poster: baseUrl + 'baskalarininhayati.jpg' },
             { id: 'muhtemel1', title: 'MUHTEMEL ASK T1', status: 'emision', episodes: 23, link: 'https://t.me/+lKj8tnDm2i4zZTZh', poster: baseUrl + 'muhtemelask.jpg' },
             { id: 'sevdanbirates1', title: 'Sevdan Bir Ates', status: 'emision', episodes: 12, link: 'https://t.me/+XBHRFHhky2MxZWI5', poster: baseUrl + 'sevdanbirates1.jpg' },
-            { id: 'tuzlukahve', title: 'Tuzlu Kahve', status: 'emision', episodes: 13, link: 'https://t.me/+c9wQ6VzuF-NkZDFh', poster: baseUrl + 'tuzlukahve.jpg' },
+            { id: 'tuzlukahve', title: 'Tuzlu Kahve', status: 'emision', episodes: 12, link: 'https://t.me/+c9wQ6VzuF-NkZDFh', poster: baseUrl + 'tuzlukahve.jpg' },
             { id: 'haysiyet', title: 'Haysiyet', status: 'emision', episodes: 11, link: 'https://t.me/+k0r7HsX3zPdjYWEx', poster: baseUrl + 'haysiyet.jpg' },
             { id: 'ellaberintodelasmariposas', title: 'El laberinto de las mariposas', status: 'emision', episodes: 3, link: 'https://t.me/+VuR1C9F1Kzg2ZjE5', poster: baseUrl + 'ELLABERINTO.jpg' },
 
@@ -563,8 +567,8 @@
 
         // Función que ejecuta el botón de respaldo al recibir el clic real del usuario
         function executeFinalRedirect() {
-            if (activeChannelLink) {
-                const urlToOpen = activeChannelLink;
+            const urlToOpen = activeChannelLink;
+            if (urlToOpen) {
                 closeModal();
                 openExternalTarget(urlToOpen);
             }
@@ -592,7 +596,7 @@
 
             let adFinished = false;
 
-            const showButtonState = () => {
+            const showButtonState = (noAdsFallback = false) => {
                 if (!adFinished) {
                     adFinished = true;
                     isAdPlaying = false;
@@ -600,23 +604,25 @@
                         clearTimeout(chapterHardTimeout);
                         chapterHardTimeout = null;
                     }
-                    statusText.innerText = `✅ Capítulo ${episode} listo para abrir.`;
+                    statusText.innerText = noAdsFallback
+                        ? `⚠️ Sin anuncios disponibles ahora. Capítulo ${episode} listo.`
+                        : `✅ Capítulo ${episode} listo para abrir.`;
                     verEpBtn.style.display = 'block';
                 }
             };
 
-            chapterHardTimeout = setTimeout(showButtonState, 31000);
+            chapterHardTimeout = setTimeout(() => showButtonState(false), 31000);
 
             if (AdController && typeof AdController.show === "function") {
                 AdController.show()
                     .then(() => {
-                        showButtonState();
+                        showButtonState(false);
                     })
                     .catch(() => {
-                        showButtonState();
+                        showButtonState(true);
                     });
             } else {
-                showButtonState();
+                showButtonState(true);
             }
         }
 
