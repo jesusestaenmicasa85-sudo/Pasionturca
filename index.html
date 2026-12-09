@@ -357,10 +357,10 @@
         document.body.addEventListener('click', unlockAudio, { once: true });
 
         // En series en emisión:
-        // - banner1Link: enlace del capítulo más actual (arriba: "Capítulo Nuevo")
+        // - banner1Link: enlace del capítulo más actual (arriba: "Nuevo capítulo")
         // - banner2Link: enlace del canal de capítulos anteriores (abajo: "Capítulos anteriores")
         // En series finalizadas (completas):
-        // - un solo enlace "link" (no llevan dos bannerLink)
+        // - un solo enlace "link"
         const seriesData = [
             // Series principales en el orden prioritario solicitado
             { id: 'uzaksehir', title: 'Uzak Şehir T3', status: 'emision', episodes: 13, banner1Link: 'https://t.me/+8r2o0XXoBCtiZWRh', banner2Link: 'https://t.me/+H7k3D6FAwug2MGYx', poster: baseUrl + 'uzaksehir3.jpg' },
@@ -521,7 +521,7 @@
             if (!serie) return;
 
             document.getElementById('modal-title').innerText = serie.title;
-            document.getElementById('modal-subtitle').innerText = `Capítulos disponibles: ${serie.episodes}`;
+            document.getElementById('modal-subtitle').innerText = '';
             
             const container = document.getElementById('chapters-container');
             container.innerHTML = '';
@@ -532,7 +532,6 @@
                 container.innerHTML += `
                     <div class="chapter-btn" onclick="openChapter('${banner1Url}', ${serie.episodes})">
                         <span>Nuevo capítulo</span>
-                        <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                     </div>
                 `;
 
