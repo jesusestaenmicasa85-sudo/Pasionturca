@@ -527,11 +527,11 @@
             container.innerHTML = '';
 
             if (serie.status === 'emision') {
-                // Banner 1 arriba: capítulo más actual -> usa banner1Link
+                // Banner 1 arriba: solo "Nuevo capítulo" -> usa banner1Link
                 const banner1Url = serie.banner1Link || serie.banner2Link || '';
                 container.innerHTML += `
                     <div class="chapter-btn" onclick="openChapter('${banner1Url}', ${serie.episodes})">
-                        <span>Capítulo ${serie.episodes}</span>
+                        <span>Nuevo capítulo</span>
                         <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                     </div>
                 `;
