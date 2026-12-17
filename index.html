@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -359,12 +359,15 @@
         // En series en emisión:
         // - banner1Link: enlace del capítulo más actual (arriba: "Nuevo capítulo")
         // - banner2Link: enlace del canal de capítulos anteriores (abajo: "Capítulos anteriores")
+        // - statusLabel: texto opcional para la insignia (por defecto "En Emisión" o "Completada")
         // En series finalizadas (completas):
         // - un solo enlace "link"
         const seriesData = [
             // Series principales en el orden prioritario solicitado
             { id: 'uzaksehir', title: 'Uzak Şehir T3', status: 'emision', episodes: 14, banner1Link: 'https://t.me/+8r2o0XXoBCtiZWRh', banner2Link: 'https://t.me/+H7k3D6FAwug2MGYx', poster: baseUrl + 'uzaksehir3.jpg' },
-            { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 1, link: 'https://t.me/+DA7cEByISEoyNDE5', poster: baseUrl + 'Esref.jpg' },
+            { id: 'esreftek', title: 'Esref Tek', status: 'finalizada', episodes: 1, link: 'https://t.me/+DA7cEByISEoyNDE5', poster: baseUrl + 'Esref.jpg' },
+            { id: 'karakuyu', title: 'Karakuyu', status: 'emision', statusLabel: 'EN MINUTOS', episodes: 1, link: 'https://t.me/+Z-RQDPX2sNxkY2Zh', poster: baseUrl + 'Karakuyu.jpg' },
+            { id: 'gunesligunler', title: 'Gunesli Gunler', status: 'emision', statusLabel: 'EN MINUTOS', episodes: 1, link: 'https://t.me/+aBy6RRbDioE1NjUx', poster: baseUrl + 'Gunesli Gunler.jpg' },
             { id: 'arafta2', title: 'Arafta T2', status: 'emision', episodes: 44, banner1Link: 'https://t.me/+d_wWBxst1bA3Zjhh', banner2Link: 'https://t.me/+pLxw4RXS9vE0YTc5', poster: baseUrl + 'arafta2.jpg' },
             { id: 'tasacakbudeniz2', title: 'Tusacak bu deniz T2', status: 'emision', episodes: 11, banner1Link: 'https://t.me/+FZGSTT9sjv5lNmQx', banner2Link: 'https://t.me/+lEYenuKLJztkNjBh', poster: baseUrl + 'tasacakbudeniz2.jpg' },
             { id: 'gullergunahlar', title: 'Güller ve Günahlar 2', status: 'emision', episodes: 13, banner1Link: 'https://t.me/+GvwaWDA6ywRhNjgx', banner2Link: 'https://t.me/+sgrRg_6eJokzYjJh', poster: baseUrl + 'gullervegunahlar2.jpg' },
@@ -475,7 +478,7 @@
 
             filtered.forEach((s) => {
                 const badgeClass = s.status === 'emision' ? 'badge-emision' : 'badge-finalizada';
-                const badgeText = s.status === 'emision' ? 'En Emisión' : 'Completada';
+                const badgeText = s.statusLabel || (s.status === 'emision' ? 'En Emisión' : 'Completada');
                 const bgStyle = s.poster ? `background-image: url('${s.poster}')` : `background: #1a0f28`;
 
                 grid.innerHTML += `
@@ -527,7 +530,7 @@
             const container = document.getElementById('chapters-container');
             container.innerHTML = '';
 
-            if (serie.status === 'emision') {
+            if (serie.status === 'emision' && (serie.banner1Link || serie.banner2Link)) {
                 // Banner 1 arriba: "Nuevo capítulo" + "Abrir en Telegram ➔" -> usa banner1Link
                 const banner1Url = serie.banner1Link || serie.banner2Link || '';
                 container.innerHTML += `
@@ -554,8 +557,8 @@
                     }
                 }
             } else {
-                // Series completas: un solo listado directo con su único enlace
-                const completeUrl = serie.link || '';
+                // Series completas o con un solo enlace directo
+                const completeUrl = serie.link || serie.banner1Link || serie.banner2Link || '';
                 for (let i = serie.episodes; i >= 1; i--) {
                     container.innerHTML += `
                         <div class="chapter-btn" onclick="openChapter('${completeUrl}', ${i})">
