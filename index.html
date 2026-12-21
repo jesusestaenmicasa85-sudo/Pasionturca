@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -198,17 +198,17 @@
             <div class="social-zone-title">🌐 Grupo Oficial en las Redes</div>
             <div class="social-zone-subtitle">Únete a nuestra comunidad oficial en las diferentes plataformas para no perderte ningún estreno ni novedad:</div>
             
-            <a href="https://www.facebook.com/share/19peVwWbXz/" target="_blank" class="social-option" onclick="triggerSocialAd(event, 'https://www.facebook.com/share/19peVwWbXz/')">
+            <a href="https://www.facebook.com/share/19peVwWbXz/" target="_blank" class="social-option" onclick="openSocialLink(event, 'https://www.facebook.com/share/19peVwWbXz/')">
                 <span> Facebook Oficial</span>
                 <span style="font-size: 0.8rem; color: var(--accent-color);">Visitar ➔</span>
             </a>
 
-            <a href="https://www.tiktok.com/@turktutkusu?_r=1&_t=ZS-9B3EuF5j6Oa" target="_blank" class="social-option" onclick="triggerSocialAd(event, 'https://www.tiktok.com/@turktutkusu?_r=1&_t=ZS-9B3EuF5j6Oa')">
+            <a href="https://www.tiktok.com/@turktutkusu?_r=1&_t=ZS-9B3EuF5j6Oa" target="_blank" class="social-option" onclick="openSocialLink(event, 'https://www.tiktok.com/@turktutkusu?_r=1&_t=ZS-9B3EuF5j6Oa')">
                 <span> TikTok (Türk Tutkusu)</span>
                 <span style="font-size: 0.8rem; color: var(--accent-color);">Visitar ➔</span>
             </a>
 
-            <a href="https://t.me/+_nU6TwhAQwU3OWVh" target="_blank" class="social-option" onclick="triggerSocialAd(event, 'https://t.me/+_nU6TwhAQwU3OWVh')">
+            <a href="https://t.me/+_nU6TwhAQwU3OWVh" target="_blank" class="social-option" onclick="openSocialLink(event, 'https://t.me/+_nU6TwhAQwU3OWVh')">
                 <span> Canal de Telegram</span>
                 <span style="font-size: 0.8rem; color: var(--accent-color);">Unirse ➔</span>
             </a>
@@ -262,14 +262,20 @@
         const tg = window.Telegram?.WebApp;
         const ADMIN_USER_ID = 0;
 
-        // Controladores independientes de Adsgram para evitar colisiones entre bloques
-        const AdController = (window.Adsgram && typeof window.Adsgram.init === "function")
-            ? window.Adsgram.init({ blockId: "54665" })
-            : null;
+        const adControllers = {};
 
-        const SocialAdController = (window.Adsgram && typeof window.Adsgram.init === "function")
-            ? window.Adsgram.init({ blockId: "int-57780" })
-            : null;
+        // Controlador único de video/rewarded (bloque 54665); se omite el bloque de imagen en redes
+        function getAdController(blockId) {
+            if (!window.Adsgram || typeof window.Adsgram.init !== "function") {
+                return null;
+            }
+            if (!adControllers[blockId]) {
+                adControllers[blockId] = window.Adsgram.init({ blockId });
+            }
+            return adControllers[blockId];
+        }
+
+        const AdController = getAdController("54665");
 
         let isAdPlaying = false;
 
@@ -287,36 +293,10 @@
             }
         }
 
-        function triggerSocialAd(e, targetUrl) {
-            if (isAdPlaying) {
+        function openSocialLink(e, targetUrl) {
+            if (tg && (typeof tg.openTelegramLink === "function" || typeof tg.openLink === "function")) {
                 e.preventDefault();
-                return;
-            }
-
-            if (SocialAdController && typeof SocialAdController.show === "function") {
-                e.preventDefault();
-                isAdPlaying = true;
-                let redirected = false;
-
-                const goTarget = () => {
-                    if (!redirected) {
-                        redirected = true;
-                        isAdPlaying = false;
-                        openExternalTarget(targetUrl);
-                    }
-                };
-
-                const socialFallbackTimer = setTimeout(goTarget, 5000);
-
-                SocialAdController.show()
-                    .then(() => {
-                        clearTimeout(socialFallbackTimer);
-                        goTarget();
-                    })
-                    .catch(() => {
-                        clearTimeout(socialFallbackTimer);
-                        goTarget();
-                    });
+                openExternalTarget(targetUrl);
             }
         }
 
@@ -366,7 +346,7 @@
             // Series principales en el orden prioritario solicitado
             { id: 'uzaksehir', title: 'Uzak Şehir T3', status: 'emision', episodes: 14, banner1Link: 'https://t.me/+8r2o0XXoBCtiZWRh', banner2Link: 'https://t.me/+H7k3D6FAwug2MGYx', poster: baseUrl + 'uzaksehir3.jpg' },
             { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 1, link: 'https://t.me/+DA7cEByISEoyNDE5', poster: baseUrl + 'Esref.jpg' },
-            { id: 'karakuyu', title: 'Karakuyu', status: 'emision',  episodes: 1, link: 'https://t.me/+Z-RQDPX2sNxkY2Zh', poster: baseUrl + 'Karakuyu.jpg' },
+            { id: 'karakuyu', title: 'Karakuyu', status: 'emision', episodes: 1, link: 'https://t.me/+Z-RQDPX2sNxkY2Zh', poster: baseUrl + 'Karakuyu.jpg' },
             { id: 'gunesligunler', title: 'Gunesli Gunler', status: 'emision', episodes: 1, link: 'https://t.me/+aBy6RRbDioE1NjUx', poster: baseUrl + 'Gunesli Gunler.jpg' },
             { id: 'arafta2', title: 'Arafta T2', status: 'emision', episodes: 51, banner1Link: 'https://t.me/+d_wWBxst1bA3Zjhh', banner2Link: 'https://t.me/+pLxw4RXS9vE0YTc5', poster: baseUrl + 'arafta2.jpg' },
             { id: 'tasacakbudeniz2', title: 'Tusacak bu deniz T2', status: 'emision', episodes: 12, banner1Link: 'https://t.me/+FZGSTT9sjv5lNmQx', banner2Link: 'https://t.me/+lEYenuKLJztkNjBh', poster: baseUrl + 'tasacakbudeniz2.jpg' },
@@ -531,7 +511,6 @@
             container.innerHTML = '';
 
             if (serie.status === 'emision' && (serie.banner1Link || serie.banner2Link)) {
-                // Banner 1 arriba: "Nuevo capítulo" + "Abrir en Telegram ➔" -> usa banner1Link
                 const banner1Url = serie.banner1Link || serie.banner2Link || '';
                 container.innerHTML += `
                     <div class="chapter-btn" onclick="openChapter('${banner1Url}', ${serie.episodes})">
@@ -540,7 +519,6 @@
                     </div>
                 `;
 
-                // Banner 2 abajo: capítulos anteriores -> usa banner2Link
                 if (serie.episodes > 1) {
                     container.innerHTML += `
                         <div class="sections-divider">Capítulos anteriores</div>
@@ -557,7 +535,6 @@
                     }
                 }
             } else {
-                // Series completas o con un solo enlace directo
                 const completeUrl = serie.link || serie.banner1Link || serie.banner2Link || '';
                 for (let i = serie.episodes; i >= 1; i--) {
                     container.innerHTML += `
@@ -628,7 +605,6 @@
             document.getElementById('new-complete-link').value = '';
         }
 
-        // Función que ejecuta el botón de despliegue al recibir el clic del usuario
         function executeFinalRedirect() {
             const urlToOpen = activeChannelLink;
             clearChapterTimers();
@@ -639,7 +615,7 @@
             openExternalTarget(urlToOpen);
         }
 
-        // Flujo principal: intenta Adsgram Reward (54665), luego Adsgram Interstitial (int-57780) y siempre habilita el botón
+        // Flujo principal: solo Adsgram Reward/Video (54665) y habilitación directa del botón
         function openChapter(channelLink, episode) {
             if (isAdPlaying) return;
 
@@ -673,25 +649,15 @@
                 verEpBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             };
 
-            const tryInterstitialFallback = () => {
-                if (currentToken !== chapterSessionToken || adFinished) return;
-                if (SocialAdController && typeof SocialAdController.show === "function") {
-                    SocialAdController.show()
-                        .then(() => showButtonState(false))
-                        .catch(() => showButtonState(true));
-                } else {
-                    showButtonState(true);
-                }
-            };
-
             chapterHardTimeout = setTimeout(() => showButtonState(false), 31000);
 
-            if (AdController && typeof AdController.show === "function") {
-                AdController.show()
+            const activeRewardAd = getAdController("54665") || AdController;
+            if (activeRewardAd && typeof activeRewardAd.show === "function") {
+                activeRewardAd.show()
                     .then(() => showButtonState(false))
-                    .catch(() => tryInterstitialFallback());
+                    .catch(() => showButtonState(true));
             } else {
-                tryInterstitialFallback();
+                showButtonState(true);
             }
         }
 
