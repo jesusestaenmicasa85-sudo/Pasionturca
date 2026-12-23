@@ -346,10 +346,11 @@
         const vFin = document.getElementById('video-finalizada');
         const vPel = document.getElementById('video-peliculas');
 
-        vAll.src = baseUrl + 'tiktokio.com1797992911_i0VEU9kzE9WaAAcRgUzL.mp4';
-        vEmi.src = baseUrl + 'tiktokio.com1797992911_i0VEU9kzE9WaAAcRgUzL.mp4';
-        vFin.src = baseUrl + 'tiktokio.com1797992911_i0VEU9kzE9WaAAcRgUzL.mp4';
-        vPel.src = baseUrl + 'tiktokio.com1797992911_i0VEU9kzE9WaAAcRgUzL.mp4';
+        const bgVideoFile = 'tiktokio.com1797992911_i0VEU9kzE9WaAAcRgUzL.mp4';
+        vAll.src = baseUrl + bgVideoFile;
+        vEmi.src = baseUrl + bgVideoFile;
+        vFin.src = baseUrl + bgVideoFile;
+        vPel.src = baseUrl + bgVideoFile;
 
         let audioEnabledByUser = false;
 
@@ -365,13 +366,13 @@
         }
         document.body.addEventListener('click', unlockAudio, { once: true });
 
-        // En series en emisión:
+        // Series en emisión (y catálogo general):
         // - banner1Link: enlace del capítulo más actual (arriba: "Nuevo capítulo")
         // - banner2Link: enlace del canal de capítulos anteriores (abajo: "Capítulos anteriores") — editable si queda en "https://t.me/+"
         const seriesData = [
             // Series principales en el orden prioritario solicitado
             { id: 'uzaksehir', title: 'Uzak Şehir T3', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+8r2o0XXoBCtiZWRh', banner2Link: 'https://t.me/+H7k3D6FAwug2MGYx', poster: baseUrl + 'uzaksehir3.jpg' },
-            { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 2, banner1Link: 'https://t.me/+DA7cEByISEoyNDE5', banner2Link: 'https://t.me/+3b0R9PJtgFc5MDFh', poster: baseUrl + 'Esref.jpg' },
+            { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+DA7cEByISEoyNDE5', banner2Link: 'https://t.me/+3b0R9PJtgFc5MDFh', poster: baseUrl + 'Esref.jpg' },
             { id: 'karakuyu', title: 'Karakuyu', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+Z-RQDPX2sNxkY2Zh', banner2Link: 'https://t.me/+', poster: baseUrl + 'Karakuyu.jpg' },
             { id: 'gunesligunler', title: 'Gunesli Gunler', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+aBy6RRbDioE1NjUx', banner2Link: 'https://t.me/+', poster: baseUrl + 'Gunesli Gunler.jpg' },
             { id: 'arafta2', title: 'Arafta T2', status: 'emision', episodes: 51, banner1Link: 'https://t.me/+d_wWBxst1bA3Zjhh', banner2Link: 'https://t.me/+pLxw4RXS9vE0YTc5', poster: baseUrl + 'arafta2.jpg' },
@@ -392,16 +393,39 @@
 
             // Resto de las series
             { id: 'evlilikguzel', title: 'Evlilik Guzeldir', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+OSx1AgT5Tik1NmIx', banner2Link: 'https://t.me/+kgExQ8EUDdgyMzZh', poster: baseUrl + 'evelikguzeldir.jpg' },
-            { id: 'sevdamkaradeniz', title: 'Sevdam Karadeniz', status: 'finalizada', episodes: 4, banner1Link: 'https://t.me/+E4kFF6fC8tphNmQx', banner2Link: 'https://t.me/+2xHo8KH1IR8wYzgx', poster: baseUrl + 'sevdamkaradeniz.jpg' },
             { id: 'sevdigimsensin2', title: 'Sevdigim sensin T2', status: 'emision', episodes: 14, banner1Link: 'https://t.me/+O4XoZp7yW002NTZh', banner2Link: 'https://t.me/+nZ1OxjeKFJc0Nzcx', poster: baseUrl + 'sevdigimsensin2.jpg' },
             { id: 'gunesindogduguyor', title: 'Güneşin Doğduğu Yer', status: 'emision', episodes: 13, banner1Link: 'https://t.me/+y2xQxm83bSJkZGQx', banner2Link: 'https://t.me/+abyIRQIqnYw5NDEx', poster: baseUrl + 'GunesinDogduguYer.jpg' },
             { id: 'altiustuistanbul', title: 'Altı Üstü İstanbul', status: 'emision', episodes: 26, banner1Link: 'https://t.me/+OpwlCdNAR4s4Mjg5', banner2Link: 'https://t.me/+y5VtRHGfoUswMzgx', poster: baseUrl + 'altiustuistambul1.jpg' },
-            { id: 'baskalarininhayati', title: 'Başkalarının Hayatı', status: 'finalizada', episodes: 10, banner1Link: 'https://t.me/+VVhz_zbiGKdiMTZh', banner2Link: 'https://t.me/+EyUPG22tFMBjNjg5', poster: baseUrl + 'baskalarininhayati.jpg' },
-            { id: 'muhtemel1', title: 'Muhtemel ASK', status: 'finalizada', episodes: 26, banner1Link: 'https://t.me/+YQy7hCaHYExkOTZh', banner2Link: 'https://t.me/+lKj8tnDm2i4zZTZh', poster: baseUrl + 'muhtemelask.jpg' },
             { id: 'sevdanbirates1', title: 'Sevdan Bir Ates', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+dx29iLTf4RRlZDJh', banner2Link: 'https://t.me/+XBHRFHhky2MxZWI5', poster: baseUrl + 'sevdanbirates1.jpg' },
             { id: 'tuzlukahve', title: 'Tuzlu Kahve', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+Z7OJwyH4zGNiNjJh', banner2Link: 'https://t.me/+c9wQ6VzuF-NkZDFh', poster: baseUrl + 'tuzlukahve.jpg' },
             { id: 'haysiyet', title: 'Haysiyet', status: 'emision', episodes: 13, banner1Link: 'https://t.me/+n6KEVjucVPM1ZjVh', banner2Link: 'https://t.me/+k0r7HsX3zPdjYWEx', poster: baseUrl + 'haysiyet.jpg' },
             { id: 'ellaberintodelasmariposas', title: 'El laberinto de las mariposas', status: 'emision', episodes: 6, banner1Link: 'https://t.me/+jLtfIwVc1-I0OTQx', banner2Link: 'https://t.me/+VuR1C9F1Kzg2ZjE5', poster: baseUrl + 'ELLABERINTO.jpg' }
+        ];
+
+        // Listado de series completas / finalizadas (un solo enlace)
+        const completedSeriesData = [
+            { id: 'sevdamkaradeniz', title: 'Sevdam Karadeniz', status: 'finalizada', episodes: 4, link: 'https://t.me/+E4kFF6fC8tphNmQx', banner2Link: 'https://t.me/+2xHo8KH1IR8wYzgx', poster: baseUrl + 'sevdamkaradeniz.jpg' },
+            { id: 'baskalarininhayati', title: 'Başkalarının Hayatı', status: 'finalizada', episodes: 10, link: 'https://t.me/+VVhz_zbiGKdiMTZh', banner2Link: 'https://t.me/+EyUPG22tFMBjNjg5', poster: baseUrl + 'baskalarininhayati.jpg' },
+            { id: 'muhtemel1', title: 'Muhtemel ASK', status: 'finalizada', episodes: 26, link: 'https://t.me/+YQy7hCaHYExkOTZh', banner2Link: 'https://t.me/+lKj8tnDm2i4zZTZh', poster: baseUrl + 'muhtemelask.jpg' },
+            { id: 'sahipsizler2', title: 'Sahipsizler T2', status: 'finalizada', episodes: 23, link: 'https://t.me/+-EvEACEXRLNmMDQx', poster: baseUrl + 'SIL2.jpg' },
+            { id: 'carpinti', title: 'Carpinti', status: 'finalizada', episodes: 13, link: 'https://t.me/+ANwVy_DsbKllNTgx', poster: baseUrl + 'carpinti.jpg' },
+            { id: 'halef2', title: 'Halef T2', status: 'finalizada', episodes: 8, link: 'https://t.me/+3wQxoBw6VzVjYWQ5', poster: baseUrl + 'YILSER.jpg' },
+            { id: 'kopuk', title: 'Kopuk', status: 'finalizada', episodes: 5, link: 'https://t.me/+OTX7RkwXKG8zN2Nh', poster: baseUrl + 'kopuk.jpg' },
+            { id: 'ruyagibi', title: 'Ruya Gibi', status: 'finalizada', episodes: 13, link: 'https://t.me/+0M-f3V_ZSxZlYTkx', poster: baseUrl + 'RuyaGibi.jpg' },
+            { id: 'askvegozyasi', title: 'Ask ve Gozyasi', status: 'finalizada', episodes: 7, link: 'https://t.me/+2BiDl_U8UCkzZDgx', poster: baseUrl + 'AskveGozyasi.jpg' },
+            { id: 'gozlerikaradeniz', title: 'Gozleri KaraDeniz', status: 'finalizada', episodes: 16, link: 'https://t.me/+wBJQ_zkSCgA3ZmI5', poster: baseUrl + 'GozleriKaraDeniz.jpg' },
+            { id: 'ayniyagmuraltinda', title: 'Aynı yağmur altında', status: 'finalizada', episodes: 7, link: 'https://t.me/+RO-tOt9joNUyNjgx', poster: baseUrl + 'ayniyagmuraltinda.jpg' },
+            { id: 'asktaht', title: 'Ask ve Taht', status: 'finalizada', episodes: 5, link: 'https://t.me/+fsxUvsmHVYhhNTA5', poster: baseUrl + 'askvetaht.jpg' },
+            { id: 'abi2', title: 'ABI T2', status: 'finalizada', episodes: 5, link: 'https://t.me/+oRSGcPqWYjI5NTAx', poster: baseUrl + 'abi.jpg' },
+            { id: 'mercankosk', title: 'Mercan Kosk', status: 'finalizada', episodes: 7, link: 'https://t.me/+SgkFOzeAQk0yNTZh', poster: baseUrl + 'mercankosk.jpg' },
+            { id: 'doganinkanunu', title: 'Doganin Kanunu T1', status: 'finalizada', episodes: 13, link: 'https://t.me/+YhgLoH6sie45NDMx', poster: baseUrl + 'doganinkanunu.jpg' },
+            { id: 'esrefruya1', title: 'ESREF RUYA T1', status: 'finalizada', episodes: 13, link: 'https://t.me/+TDV2r4oXvd8yYjA5', poster: baseUrl + 'esrefruya1.jpg' },
+            { id: 'esrefruya2', title: 'ESREF RUYA T2', status: 'finalizada', episodes: 34, link: 'https://t.me/+QCxp935kiVVhNzQx', poster: baseUrl + 'esrefruya2.jpg' },
+            { id: 'halef1', title: 'Halef T1', status: 'finalizada', episodes: 35, link: 'https://t.me/+plbLK3zPUuNlYTZh', poster: baseUrl + 'halef1.jpg' },
+            { id: 'tasacakbudeniz', title: 'Tasacak Bu Deniz T1', status: 'finalizada', episodes: 31, link: 'https://t.me/+KqZmk_32HQ1lMmMx', poster: baseUrl + 'tasacakbudeniz1.jpg' },
+            { id: 'yeralti', title: 'YERALTI T1', status: 'finalizada', episodes: 16, link: 'https://t.me/+1QlrMYUwhCViMGUx', poster: baseUrl + 'yeralti1.jpg' },
+            { id: 'sevdiginsensin1', title: 'SEVDIGIN SENSIN T1', status: 'finalizada', episodes: 15, link: 'https://t.me/+LlXBxpfADgxkYzgx', poster: baseUrl + 'sevdigimsensin1.jpg' },
+            { id: 'sahipsizler1', title: 'Sahipsizler T1', status: 'finalizada', episodes: 28, link: 'https://t.me/+lxtlGo_JTiswNTE5', poster: baseUrl + 'SAHI.jpg' }
         ];
 
         // Películas: audioType puede ser 'doblada' o 'subtitulada'
@@ -460,6 +484,10 @@
             }
         }
 
+        function getAllSeries() {
+            return [...seriesData, ...completedSeriesData];
+        }
+
         function renderCatalog() {
             const grid = document.getElementById('catalog-grid');
             const searchQuery = document.getElementById('search').value.toLowerCase();
@@ -492,7 +520,13 @@
                 return;
             }
 
-            const filteredSeries = seriesData.filter(s => {
+            const sourceSeries = currentCategory === 'finalizada'
+                ? completedSeriesData
+                : currentCategory === 'emision'
+                    ? seriesData
+                    : getAllSeries();
+
+            const filteredSeries = sourceSeries.filter(s => {
                 const matchesCat = currentCategory === 'all' || s.status === currentCategory;
                 const matchesSearch = s.title.toLowerCase().includes(searchQuery);
                 return matchesCat && matchesSearch;
@@ -562,11 +596,11 @@
         }
 
         function openSeries(id) {
-            const serie = seriesData.find(s => s.id === id);
+            const serie = getAllSeries().find(s => s.id === id);
             if (!serie) return;
 
             document.getElementById('modal-title').innerText = serie.title;
-            document.getElementById('modal-subtitle').innerText = '';
+            document.getElementById('modal-subtitle').innerText = serie.status === 'finalizada' ? 'Serie Completa' : '';
 
             const container = document.getElementById('chapters-container');
             container.innerHTML = '';
@@ -664,20 +698,19 @@
             } else {
                 const status = document.getElementById('new-status').value;
                 const episodes = parseInt(document.getElementById('new-episodes').value) || 1;
-                const newSeries = { id: 'serie_' + Date.now(), title, status, episodes, poster: '' };
 
                 if (status === 'emision') {
                     const banner1Link = document.getElementById('new-banner1-link').value.trim() || 'https://t.me/+';
                     const banner2Link = document.getElementById('new-banner2-link').value.trim() || 'https://t.me/+';
-                    newSeries.banner1Link = banner1Link;
-                    newSeries.banner2Link = banner2Link;
+                    seriesData.unshift({ id: 'serie_' + Date.now(), title, status, episodes, banner1Link, banner2Link, poster: '' });
+                    closeAddModal();
+                    setCategory('all', document.querySelectorAll('.category-tab')[0]);
                 } else {
-                    newSeries.link = document.getElementById('new-complete-link').value.trim() || 'https://t.me/+';
+                    const link = document.getElementById('new-complete-link').value.trim() || 'https://t.me/+';
+                    completedSeriesData.unshift({ id: 'serie_' + Date.now(), title, status, episodes, link, poster: '' });
+                    closeAddModal();
+                    setCategory('finalizada', document.querySelectorAll('.category-tab')[2]);
                 }
-
-                seriesData.unshift(newSeries);
-                closeAddModal();
-                setCategory('all', document.querySelectorAll('.category-tab')[0]);
             }
         }
 
