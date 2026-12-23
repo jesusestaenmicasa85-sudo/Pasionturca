@@ -24,7 +24,7 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 50px; position: relative; min-height: 100vh; overflow-x: hidden; }
-        
+
         /* Contenedor y Videos de Fondo */
         #bg-video-container {
             position: fixed;
@@ -51,26 +51,26 @@
             opacity: 0.45;
             visibility: visible;
         }
-        
+
         /* Cabecera Superior en Negro Puro */
-        header { 
-            background: #000000; 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-            padding: 15px 20px; 
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+        header {
+            background: #000000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .header-title { 
-            font-size: 1.4rem; 
-            font-weight: 800; 
-            color: #ffffff; 
-            display: flex; 
-            align-items: center; 
-            justify-content: space-between; 
+        .header-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        /* Cartel Informativo de Audio (Sin clicks, solo notificación visual) */
+        /* Cartel Informativo de Audio */
         .vertical-sound-toast {
             position: fixed;
             top: 90px;
@@ -106,11 +106,11 @@
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; padding: 15px 20px; }
         .card { background: var(--card-bg); border-radius: 12px; overflow: hidden; border: 1px solid rgba(168, 85, 247, 0.15); cursor: pointer; transition: transform 0.2s; }
         .card:active { transform: scale(0.97); }
-        
-        .card-img-container { 
-            width: 100%; 
-            height: 190px; 
-            position: relative; 
+
+        .card-img-container {
+            width: 100%;
+            height: 190px;
+            position: relative;
             display: flex;
             align-items: flex-end;
             justify-content: center;
@@ -124,11 +124,13 @@
         .badge { position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: 8px; font-size: 0.65rem; font-weight: bold; z-index: 2; }
         .badge-emision { background: var(--success); color: #fff; }
         .badge-finalizada { background: rgba(255, 255, 255, 0.25); color: #fff; }
-        
+        .badge-doblada { background: #3b82f6; color: #fff; }
+        .badge-subtitulada { background: var(--accent-color); color: #fff; }
+
         .card-info { padding: 10px; background-color: #000000; }
         .card-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .card-subtitle { font-size: 0.72rem; color: #ffffff; font-weight: 500; }
-        
+
         /* Estilos de la sección Grupo Oficial en las Redes */
         .social-zone-container { padding: 20px; max-width: 600px; margin: 0 auto; display: none; }
         .social-zone-card { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
@@ -138,7 +140,7 @@
         .social-option:hover { background: rgba(168, 85, 247, 0.15); border-color: var(--accent-color); }
 
         .fab-btn { position: fixed; bottom: 25px; right: 25px; width: 55px; height: 55px; background: var(--accent-color); color: #fff; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4); cursor: pointer; z-index: 150; border: none; }
-        
+
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 200; display: none; justify-content: center; align-items: flex-end; }
         .modal-overlay.active { display: flex; }
         .modal-content { background: var(--card-bg); width: 100%; max-height: 85vh; border-top-left-radius: 20px; border-top-right-radius: 20px; padding: 20px; overflow-y: auto; border-top: 1px solid var(--accent-color); }
@@ -148,8 +150,7 @@
         .sections-divider { margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: #ffffff; }
         .chapter-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.2); padding: 12px 15px; border-radius: 10px; color: #fff; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.88rem; }
         .ad-countdown { text-align: center; padding: 12px; background: rgba(168, 85, 247, 0.1); border-radius: 10px; margin-bottom: 15px; border: 1px dashed var(--accent-color); }
-        
-        /* Botón de despliegue tras los episodios */
+
         .ver-episodio-btn { display: none; width: 100%; padding: 14px; background: var(--success); color: #fff; border: none; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer; margin-top: 10px; text-align: center; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4); position: relative; z-index: 205; }
 
         .form-group { margin-bottom: 12px; }
@@ -165,6 +166,7 @@
         <video id="video-all" class="bg-video active" autoplay loop playsinline muted></video>
         <video id="video-emision" class="bg-video" autoplay loop playsinline muted></video>
         <video id="video-finalizada" class="bg-video" autoplay loop playsinline muted></video>
+        <video id="video-peliculas" class="bg-video" autoplay loop playsinline muted></video>
     </div>
 
     <!-- Cartel Informativo de Audio Flotante -->
@@ -178,7 +180,7 @@
             <span style="font-size: 0.85rem; color: #ffffff; font-weight: 500;" id="user-greeting"> ¡Bienvenido!</span>
         </div>
         <div class="search-container" id="search-box-container">
-            <input type="text" id="search" class="search-input" placeholder="Buscar serie..." onkeyup="filterSeries()">
+            <input type="text" id="search" class="search-input" placeholder="Buscar serie o película..." onkeyup="filterCatalog()">
         </div>
     </header>
 
@@ -186,18 +188,19 @@
         <div class="category-tab active" onclick="setCategory('all', this)">Todas</div>
         <div class="category-tab" onclick="setCategory('emision', this)">En Emisión</div>
         <div class="category-tab" onclick="setCategory('finalizada', this)">Completadas</div>
+        <div class="category-tab" onclick="setCategory('peliculas', this)">Películas 🎬</div>
         <div class="category-tab" onclick="setCategory('social', this)">Grupo oficial en las redes 🌐</div>
     </div>
 
-    <!-- Contenedor del Catálogo de Series -->
-    <div class="grid" id="series-grid"></div>
+    <!-- Contenedor del Catálogo -->
+    <div class="grid" id="catalog-grid"></div>
 
     <!-- Contenedor de la sección Grupo Oficial en las Redes -->
     <div class="social-zone-container" id="social-container">
         <div class="social-zone-card">
             <div class="social-zone-title">🌐 Grupo Oficial en las Redes</div>
             <div class="social-zone-subtitle">Únete a nuestra comunidad oficial en las diferentes plataformas para no perderte ningún estreno ni novedad:</div>
-            
+
             <a href="https://www.facebook.com/share/19peVwWbXz/" target="_blank" class="social-option" onclick="openSocialLink(event, 'https://www.facebook.com/share/19peVwWbXz/')">
                 <span> Facebook Oficial</span>
                 <span style="font-size: 0.8rem; color: var(--accent-color);">Visitar ➔</span>
@@ -214,7 +217,7 @@
             </a>
         </div>
     </div>
-    
+
     <button class="fab-btn" id="admin-fab" onclick="openAddModal()">+</button>
 
     <div class="modal-overlay" id="modal">
@@ -226,13 +229,12 @@
                 </div>
                 <button class="close-btn" onclick="closeModal()">&times;</button>
             </div>
-            
+
             <div id="ad-container" class="ad-countdown" style="display: none;">
                 <p style="font-size: 0.8rem;" id="ad-status-text">🍿 Cargando anuncio...</p>
             </div>
 
-            <!-- Botón interactivo para garantizar la redirección limpia por clic del usuario -->
-            <button type="button" id="ver-episodio-btn" class="ver-episodio-btn" onclick="executeFinalRedirect()">🎬 Ver Episodio Ahora</button>
+            <button type="button" id="ver-episodio-btn" class="ver-episodio-btn" onclick="executeFinalRedirect()">🎬 Ver Ahora</button>
 
             <div class="chapters-list" id="chapters-container"></div>
         </div>
@@ -241,20 +243,45 @@
     <div class="modal-overlay" id="add-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 style="font-size: 1.1rem; color: #fff;">Agregar Nueva Serie Oficial</h2>
+                <h2 style="font-size: 1.1rem; color: #fff;">Agregar Nueva Serie o Película</h2>
                 <button class="close-btn" onclick="closeAddModal()">&times;</button>
             </div>
+            <div class="form-group">
+                <label>Tipo</label>
+                <select id="new-type" class="form-select" onchange="toggleFormFields()">
+                    <option value="serie">Serie</option>
+                    <option value="pelicula">Película</option>
+                </select>
+            </div>
             <div class="form-group"><label>Título</label><input type="text" id="new-title" class="form-input"></div>
-            <div class="form-group"><label>Estado</label><select id="new-status" class="form-select" onchange="toggleSeriesLinkFields()"><option value="emision">En Emisión</option><option value="finalizada">Completada</option></select></div>
-            <div class="form-group"><label>Capítulos</label><input type="number" id="new-episodes" class="form-input" value="1"></div>
-            <div id="emision-links-fields">
-                <div class="form-group"><label>Enlace Banner 1 (Capítulo nuevo)</label><input type="text" id="new-banner1-link" class="form-input" placeholder="https://t.me/..."></div>
-                <div class="form-group"><label>Enlace Banner 2 (Capítulos anteriores)</label><input type="text" id="new-banner2-link" class="form-input" placeholder="https://t.me/..."></div>
+            <div id="serie-fields">
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="new-status" class="form-select" onchange="toggleSeriesLinkFields()">
+                        <option value="emision">En Emisión</option>
+                        <option value="finalizada">Completada</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Capítulos</label><input type="number" id="new-episodes" class="form-input" value="1"></div>
+                <div id="emision-links-fields">
+                    <div class="form-group"><label>Enlace Banner 1 (Capítulo nuevo)</label><input type="text" id="new-banner1-link" class="form-input" placeholder="https://t.me/..."></div>
+                    <div class="form-group"><label>Enlace Banner 2 (Capítulos anteriores - editable)</label><input type="text" id="new-banner2-link" class="form-input" placeholder="https://t.me/+"></div>
+                </div>
+                <div id="finalizada-link-field" style="display: none;">
+                    <div class="form-group"><label>Enlace del Canal (Serie Completa)</label><input type="text" id="new-complete-link" class="form-input" placeholder="https://t.me/..."></div>
+                </div>
             </div>
-            <div id="finalizada-link-field" style="display: none;">
-                <div class="form-group"><label>Enlace del Canal (Serie Completa)</label><input type="text" id="new-complete-link" class="form-input" placeholder="https://t.me/..."></div>
+            <div id="pelicula-fields" style="display: none;">
+                <div class="form-group">
+                    <label>Audio / Subtítulos</label>
+                    <select id="new-audio-type" class="form-select">
+                        <option value="doblada">Doblada</option>
+                        <option value="subtitulada">Subtitulada</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Enlace de Telegram (Película)</label><input type="text" id="new-movie-link" class="form-input" placeholder="https://t.me/..."></div>
             </div>
-            <button class="form-submit-btn" onclick="addNewSeries()">Guardar Serie</button>
+            <button class="form-submit-btn" onclick="addNewItem()">Guardar</button>
         </div>
     </div>
 
@@ -264,7 +291,7 @@
 
         const adControllers = {};
 
-        // Controlador único de video/rewarded (bloque 54665); se omite el bloque de imagen en redes
+        // Controlador único de video/rewarded (bloque 54665)
         function getAdController(blockId) {
             if (!window.Adsgram || typeof window.Adsgram.init !== "function") {
                 return null;
@@ -281,7 +308,7 @@
 
         function openExternalTarget(targetUrl) {
             if (!targetUrl || targetUrl === "https://t.me/+" || targetUrl === "https://t.me/") {
-                alert("Esta serie aún no tiene un enlace configurado.");
+                alert("Este elemento aún no tiene un enlace configurado.");
                 return;
             }
             if (tg && typeof tg.openTelegramLink === "function" && targetUrl.includes("t.me/")) {
@@ -317,10 +344,12 @@
         const vAll = document.getElementById('video-all');
         const vEmi = document.getElementById('video-emision');
         const vFin = document.getElementById('video-finalizada');
+        const vPel = document.getElementById('video-peliculas');
 
         vAll.src = baseUrl + 'ssstik.io_1797863405095.mp4';
         vEmi.src = baseUrl + 'ssstik.io_1797863405095.mp4';
         vFin.src = baseUrl + 'ssstik.io_1797863405095.mp4';
+        vPel.src = baseUrl + 'ssstik.io_1797863405095.mp4';
 
         let audioEnabledByUser = false;
 
@@ -338,16 +367,13 @@
 
         // En series en emisión:
         // - banner1Link: enlace del capítulo más actual (arriba: "Nuevo capítulo")
-        // - banner2Link: enlace del canal de capítulos anteriores (abajo: "Capítulos anteriores")
-        // - statusLabel: texto opcional para la insignia (por defecto "En Emisión" o "Completada")
-        // En series finalizadas (completas):
-        // - un solo enlace "link"
+        // - banner2Link: enlace del canal de capítulos anteriores (abajo: "Capítulos anteriores") — editable si queda en "https://t.me/+"
         const seriesData = [
             // Series principales en el orden prioritario solicitado
             { id: 'uzaksehir', title: 'Uzak Şehir T3', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+8r2o0XXoBCtiZWRh', banner2Link: 'https://t.me/+H7k3D6FAwug2MGYx', poster: baseUrl + 'uzaksehir3.jpg' },
-            { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 1, link: 'https://t.me/+DA7cEByISEoyNDE5', poster: baseUrl + 'Esref.jpg' },
-            { id: 'karakuyu', title: 'Karakuyu', status: 'emision', episodes: 1, link: 'https://t.me/+Z-RQDPX2sNxkY2Zh', poster: baseUrl + 'Karakuyu.jpg' },
-            { id: 'gunesligunler', title: 'Gunesli Gunler', status: 'emision', episodes: 1, link: 'https://t.me/+aBy6RRbDioE1NjUx', poster: baseUrl + 'Gunesli Gunler.jpg' },
+            { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 2, banner1Link: 'https://t.me/+DA7cEByISEoyNDE5', banner2Link: 'https://t.me/+3b0R9PJtgFc5MDFh', poster: baseUrl + 'Esref.jpg' },
+            { id: 'karakuyu', title: 'Karakuyu', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+Z-RQDPX2sNxkY2Zh', banner2Link: 'https://t.me/+', poster: baseUrl + 'Karakuyu.jpg' },
+            { id: 'gunesligunler', title: 'Gunesli Gunler', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+aBy6RRbDioE1NjUx', banner2Link: 'https://t.me/+', poster: baseUrl + 'Gunesli Gunler.jpg' },
             { id: 'arafta2', title: 'Arafta T2', status: 'emision', episodes: 51, banner1Link: 'https://t.me/+d_wWBxst1bA3Zjhh', banner2Link: 'https://t.me/+pLxw4RXS9vE0YTc5', poster: baseUrl + 'arafta2.jpg' },
             { id: 'tasacakbudeniz2', title: 'Tusacak bu deniz T2', status: 'emision', episodes: 12, banner1Link: 'https://t.me/+FZGSTT9sjv5lNmQx', banner2Link: 'https://t.me/+lEYenuKLJztkNjBh', poster: baseUrl + 'tasacakbudeniz2.jpg' },
             { id: 'gullergunahlar', title: 'Güller ve Günahlar 2', status: 'emision', episodes: 14, banner1Link: 'https://t.me/+GvwaWDA6ywRhNjgx', banner2Link: 'https://t.me/+sgrRg_6eJokzYjJh', poster: baseUrl + 'gullervegunahlar2.jpg' },
@@ -364,7 +390,7 @@
             // Serie en emisión
             { id: 'kizilcikserbetit4', title: 'Kizilcik Serbeti T5', status: 'emision', episodes: 48, banner1Link: 'https://t.me/+SkGRTdqTWY42ZjMx', banner2Link: 'https://t.me/+OvBKJTxtUpZiZmFh', poster: baseUrl + 'SORBETE.jpg' },
 
-            // Resto de las series en emisión
+            // Resto de las series
             { id: 'evlilikguzel', title: 'Evlilik Guzeldir', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+OSx1AgT5Tik1NmIx', banner2Link: 'https://t.me/+kgExQ8EUDdgyMzZh', poster: baseUrl + 'evelikguzeldir.jpg' },
             { id: 'sevdamkaradeniz', title: 'Sevdam Karadeniz', status: 'finalizada', episodes: 4, banner1Link: 'https://t.me/+E4kFF6fC8tphNmQx', banner2Link: 'https://t.me/+2xHo8KH1IR8wYzgx', poster: baseUrl + 'sevdamkaradeniz.jpg' },
             { id: 'sevdigimsensin2', title: 'Sevdigim sensin T2', status: 'emision', episodes: 14, banner1Link: 'https://t.me/+O4XoZp7yW002NTZh', banner2Link: 'https://t.me/+nZ1OxjeKFJc0Nzcx', poster: baseUrl + 'sevdigimsensin2.jpg' },
@@ -375,28 +401,17 @@
             { id: 'sevdanbirates1', title: 'Sevdan Bir Ates', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+dx29iLTf4RRlZDJh', banner2Link: 'https://t.me/+XBHRFHhky2MxZWI5', poster: baseUrl + 'sevdanbirates1.jpg' },
             { id: 'tuzlukahve', title: 'Tuzlu Kahve', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+Z7OJwyH4zGNiNjJh', banner2Link: 'https://t.me/+c9wQ6VzuF-NkZDFh', poster: baseUrl + 'tuzlukahve.jpg' },
             { id: 'haysiyet', title: 'Haysiyet', status: 'emision', episodes: 13, banner1Link: 'https://t.me/+n6KEVjucVPM1ZjVh', banner2Link: 'https://t.me/+k0r7HsX3zPdjYWEx', poster: baseUrl + 'haysiyet.jpg' },
-            { id: 'ellaberintodelasmariposas', title: 'El laberinto de las mariposas', status: 'emision', episodes: 6, banner1Link: 'https://t.me/+jLtfIwVc1-I0OTQx', banner2Link: 'https://t.me/+VuR1C9F1Kzg2ZjE5', poster: baseUrl + 'ELLABERINTO.jpg' },
+            { id: 'ellaberintodelasmariposas', title: 'El laberinto de las mariposas', status: 'emision', episodes: 6, banner1Link: 'https://t.me/+jLtfIwVc1-I0OTQx', banner2Link: 'https://t.me/+VuR1C9F1Kzg2ZjE5', poster: baseUrl + 'ELLABERINTO.jpg' }
+        ];
 
-            // Series finalizadas / completas (un solo enlace)
-            { id: 'sahipsizler2', title: 'Sahipsizler T2', status: 'finalizada', episodes: 23, link: 'https://t.me/+-EvEACEXRLNmMDQx', poster: baseUrl + 'SIL2.jpg' },
-            { id: 'carpinti', title: 'Carpinti', status: 'finalizada', episodes: 13, link: 'https://t.me/+ANwVy_DsbKllNTgx', poster: baseUrl + 'carpinti.jpg' },
-            { id: 'halef2', title: 'Halef T2', status: 'finalizada', episodes: 8, link: 'https://t.me/+3wQxoBw6VzVjYWQ5', poster: baseUrl + 'YILSER.jpg' },
-            { id: 'kopuk', title: 'Kopuk', status: 'finalizada', episodes: 5, link: 'https://t.me/+OTX7RkwXKG8zN2Nh', poster: baseUrl + 'kopuk.jpg' },
-            { id: 'ruyagibi', title: 'Ruya Gibi', status: 'finalizada', episodes: 13, link: 'https://t.me/+0M-f3V_ZSxZlYTkx', poster: baseUrl + 'RuyaGibi.jpg' },
-            { id: 'askvegozyasi', title: 'Ask ve Gozyasi', status: 'finalizada', episodes: 7, link: 'https://t.me/+2BiDl_U8UCkzZDgx', poster: baseUrl + 'AskveGozyasi.jpg' },
-            { id: 'gozlerikaradeniz', title: 'Gozleri KaraDeniz', status: 'finalizada', episodes: 16, link: 'https://t.me/+wBJQ_zkSCgA3ZmI5', poster: baseUrl + 'GozleriKaraDeniz.jpg' },
-            { id: 'ayniyagmuraltinda', title: 'Aynı yağmur altında', status: 'finalizada', episodes: 7, link: 'https://t.me/+RO-tOt9joNUyNjgx', poster: baseUrl + 'ayniyagmuraltinda.jpg' },
-            { id: 'asktaht', title: 'Ask ve Taht', status: 'finalizada', episodes: 5, link: 'https://t.me/+fsxUvsmHVYhhNTA5', poster: baseUrl + 'askvetaht.jpg' },
-            { id: 'abi2', title: 'ABI T2', status: 'finalizada', episodes: 5, link: 'https://t.me/+oRSGcPqWYjI5NTAx', poster: baseUrl + 'abi.jpg' },
-            { id: 'mercankosk', title: 'Mercan Kosk', status: 'finalizada', episodes: 7, link: 'https://t.me/+SgkFOzeAQk0yNTZh', poster: baseUrl + 'mercankosk.jpg' },
-            { id: 'doganinkanunu', title: 'Doganin Kanunu T1', status: 'finalizada', episodes: 13, link: 'https://t.me/+YhgLoH6sie45NDMx', poster: baseUrl + 'doganinkanunu.jpg' },
-            { id: 'esrefruya1', title: 'ESREF RUYA T1', status: 'finalizada', episodes: 13, link: 'https://t.me/+TDV2r4oXvd8yYjA5', poster: baseUrl + 'esrefruya1.jpg' },
-            { id: 'esrefruya2', title: 'ESREF RUYA T2', status: 'finalizada', episodes: 34, link: 'https://t.me/+QCxp935kiVVhNzQx', poster: baseUrl + 'esrefruya2.jpg' },
-            { id: 'halef1', title: 'Halef T1', status: 'finalizada', episodes: 35, link: 'https://t.me/+plbLK3zPUuNlYTZh', poster: baseUrl + 'halef1.jpg' },
-            { id: 'tasacakbudeniz', title: 'Tasacak Bu Deniz T1', status: 'finalizada', episodes: 31, link: 'https://t.me/+KqZmk_32HQ1lMmMx', poster: baseUrl + 'tasacakbudeniz1.jpg' },
-            { id: 'yeralti', title: 'YERALTI T1', status: 'finalizada', episodes: 16, link: 'https://t.me/+1QlrMYUwhCViMGUx', poster: baseUrl + 'yeralti1.jpg' },
-            { id: 'sevdiginsensin1', title: 'SEVDIGIN SENSIN T1', status: 'finalizada', episodes: 15, link: 'https://t.me/+LlXBxpfADgxkYzgx', poster: baseUrl + 'sevdigimsensin1.jpg' },
-            { id: 'sahipsizler1', title: 'Sahipsizler T1', status: 'finalizada', episodes: 28, link: 'https://t.me/+lxtlGo_JTiswNTE5', poster: baseUrl + 'SAHI.jpg' }
+        // Películas: audioType puede ser 'doblada' o 'subtitulada'
+        const moviesData = [
+            { id: 'yaz_evi', title: 'Yaz Evi', audioType: 'doblada', link: 'https://t.me/+esg5NyXUAuIzMWIx', poster: baseUrl + 'playa.jpg' },
+            { id: 'sen_inandir', title: 'Sen İnandır', audioType: 'doblada', link: 'https://t.me/+zW2O2w3GSso4YTg5', poster: baseUrl + 'dir.jpg' },
+            { id: 'ask_taktikleri_2', title: 'Aşk Taktikleri 2', audioType: 'doblada', link: 'https://t.me/+tMNOGgQO610zYjMx', poster: baseUrl + 'ta2.jpg' },
+            { id: 'ask_taktikleri', title: 'Aşk Taktikleri', audioType: 'doblada', link: 'https://t.me/+JTNwvQIHM080NWUx', poster: baseUrl + 'ta.jpg' },
+            { id: 'ongoru', title: 'Öngörü', audioType: 'doblada', link: 'https://t.me/+GcC4ieMrC9sxZmFh', poster: baseUrl + 'ulti.jpg' },
+            { id: 'iki_dunya_bir_dilek', title: 'İki Dünya Bir Dilek', audioType: 'doblada', link: 'https://t.me/+_x3bvrSlpLI2MDM5', poster: baseUrl + encodeURIComponent('images (1).jpg') }
         ];
 
         let currentCategory = 'all';
@@ -415,9 +430,9 @@
         function triggerSoundToast() {
             const toast = document.getElementById('sound-toast');
             toast.classList.add('show');
-            
+
             if (toastTimeout) clearTimeout(toastTimeout);
-            
+
             toastTimeout = setTimeout(() => {
                 toast.classList.remove('show');
             }, 3000);
@@ -445,18 +460,45 @@
             }
         }
 
-        function renderSeries() {
-            const grid = document.getElementById('series-grid');
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
             const searchQuery = document.getElementById('search').value.toLowerCase();
             grid.innerHTML = '';
 
-            const filtered = seriesData.filter(s => {
+            if (currentCategory === 'peliculas') {
+                const filteredMovies = moviesData.filter(m => m.title.toLowerCase().includes(searchQuery));
+                if (filteredMovies.length === 0) {
+                    grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; padding: 30px; color: rgba(255,255,255,0.75); font-size: 0.9rem;">Aún no hay películas cargadas en este apartado.</p>`;
+                    return;
+                }
+                filteredMovies.forEach(m => {
+                    const isDoblada = m.audioType === 'doblada';
+                    const badgeClass = isDoblada ? 'badge-doblada' : 'badge-subtitulada';
+                    const badgeText = m.statusLabel || (isDoblada ? 'Doblada' : 'Subtitulada');
+                    const bgStyle = m.poster ? `background-image: url('${m.poster}')` : `background: #1a0f28`;
+
+                    grid.innerHTML += `
+                        <div class="card" onclick="openMovie('${m.id}')">
+                            <div class="card-img-container" style="${bgStyle}">
+                                <span class="badge ${badgeClass}">${badgeText}</span>
+                            </div>
+                            <div class="card-info">
+                                <div class="card-title">${m.title}</div>
+                                <div class="card-subtitle">Película • ${badgeText}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                return;
+            }
+
+            const filteredSeries = seriesData.filter(s => {
                 const matchesCat = currentCategory === 'all' || s.status === currentCategory;
                 const matchesSearch = s.title.toLowerCase().includes(searchQuery);
                 return matchesCat && matchesSearch;
             });
 
-            filtered.forEach((s) => {
+            filteredSeries.forEach((s) => {
                 const badgeClass = s.status === 'emision' ? 'badge-emision' : 'badge-finalizada';
                 const badgeText = s.statusLabel || (s.status === 'emision' ? 'En Emisión' : 'Completada');
                 const bgStyle = s.poster ? `background-image: url('${s.poster}')` : `background: #1a0f28`;
@@ -482,7 +524,7 @@
 
             switchBgVideo(cat);
 
-            const grid = document.getElementById('series-grid');
+            const grid = document.getElementById('catalog-grid');
             const searchBox = document.getElementById('search-box-container');
             const socialZone = document.getElementById('social-container');
 
@@ -494,11 +536,30 @@
                 grid.style.display = 'grid';
                 searchBox.style.display = 'block';
                 socialZone.style.display = 'none';
-                renderSeries();
+                renderCatalog();
             }
         }
 
-        function filterSeries() { renderSeries(); }
+        function filterCatalog() { renderCatalog(); }
+
+        function openMovie(id) {
+            const movie = moviesData.find(m => m.id === id);
+            if (!movie) return;
+
+            const audioText = movie.statusLabel || (movie.audioType === 'doblada' ? 'Doblada' : 'Subtitulada');
+            document.getElementById('modal-title').innerText = movie.title;
+            document.getElementById('modal-subtitle').innerText = `Película • ${audioText}`;
+
+            const container = document.getElementById('chapters-container');
+            container.innerHTML = `
+                <div class="chapter-btn" onclick="openChapter('${movie.link}', 'Película')">
+                    <span>Ver película (${audioText})</span>
+                    <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
+                </div>
+            `;
+
+            document.getElementById('modal').classList.add('active');
+        }
 
         function openSeries(id) {
             const serie = seriesData.find(s => s.id === id);
@@ -506,28 +567,35 @@
 
             document.getElementById('modal-title').innerText = serie.title;
             document.getElementById('modal-subtitle').innerText = '';
-            
+
             const container = document.getElementById('chapters-container');
             container.innerHTML = '';
 
-            if (serie.status === 'emision' && (serie.banner1Link || serie.banner2Link)) {
-                const banner1Url = serie.banner1Link || serie.banner2Link || '';
+            const primaryLink = serie.banner1Link || serie.link || serie.banner2Link || '';
+            const secondaryLink = serie.banner2Link || '';
+
+            if (serie.status === 'emision') {
                 container.innerHTML += `
-                    <div class="chapter-btn" onclick="openChapter('${banner1Url}', ${serie.episodes})">
+                    <div class="chapter-btn" onclick="openChapter('${primaryLink}', ${serie.episodes})">
                         <span>Nuevo capítulo</span>
                         <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                     </div>
                 `;
 
-                if (serie.episodes > 1) {
+                if (secondaryLink) {
                     container.innerHTML += `
-                        <div class="sections-divider">Capítulos anteriores</div>
+                        <div class="chapter-btn" onclick="openChapter('${secondaryLink}', 'Anteriores')">
+                            <span>Capítulos anteriores</span>
+                            <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
+                        </div>
                     `;
+                }
 
-                    const banner2Url = serie.banner2Link || serie.banner1Link || '';
+                if (serie.episodes > 1 && secondaryLink && secondaryLink !== 'https://t.me/+') {
+                    container.innerHTML += `<div class="sections-divider">Listado</div>`;
                     for (let i = serie.episodes - 1; i >= 1; i--) {
                         container.innerHTML += `
-                            <div class="chapter-btn" onclick="openChapter('${banner2Url}', ${i})">
+                            <div class="chapter-btn" onclick="openChapter('${secondaryLink}', ${i})">
                                 <span>Capítulo ${i}</span>
                                 <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                             </div>
@@ -558,6 +626,13 @@
             document.getElementById('ver-episodio-btn').style.display = 'none';
         }
 
+        function toggleFormFields() {
+            const type = document.getElementById('new-type').value;
+            document.getElementById('serie-fields').style.display = type === 'serie' ? 'block' : 'none';
+            document.getElementById('pelicula-fields').style.display = type === 'pelicula' ? 'block' : 'none';
+            if (type === 'serie') toggleSeriesLinkFields();
+        }
+
         function toggleSeriesLinkFields() {
             const status = document.getElementById('new-status').value;
             document.getElementById('emision-links-fields').style.display = status === 'emision' ? 'block' : 'none';
@@ -565,103 +640,108 @@
         }
 
         function openAddModal() {
-            toggleSeriesLinkFields();
+            toggleFormFields();
             document.getElementById('add-modal').classList.add('active');
         }
 
         function closeAddModal() { document.getElementById('add-modal').classList.remove('active'); }
 
-        function addNewSeries() {
+        function addNewItem() {
+            const type = document.getElementById('new-type').value;
             const title = document.getElementById('new-title').value.trim();
-            const status = document.getElementById('new-status').value;
-            const episodes = parseInt(document.getElementById('new-episodes').value) || 1;
 
             if (!title) {
-                alert('Por favor, ingresa el título de la serie.');
+                alert('Por favor, ingresa el título.');
                 return;
             }
 
-            const newId = 'serie_' + Date.now();
-            const newSeries = { id: newId, title, status, episodes, poster: '' };
-
-            if (status === 'emision') {
-                const banner1Link = document.getElementById('new-banner1-link').value.trim() || 'https://t.me/';
-                const banner2Link = document.getElementById('new-banner2-link').value.trim() || banner1Link;
-                newSeries.banner1Link = banner1Link;
-                newSeries.banner2Link = banner2Link;
+            if (type === 'pelicula') {
+                const audioType = document.getElementById('new-audio-type').value;
+                const link = document.getElementById('new-movie-link').value.trim() || 'https://t.me/+';
+                moviesData.unshift({ id: 'peli_' + Date.now(), title, audioType, link, poster: '' });
+                closeAddModal();
+                setCategory('peliculas', document.querySelectorAll('.category-tab')[3]);
             } else {
-                newSeries.link = document.getElementById('new-complete-link').value.trim() || 'https://t.me/';
+                const status = document.getElementById('new-status').value;
+                const episodes = parseInt(document.getElementById('new-episodes').value) || 1;
+                const newSeries = { id: 'serie_' + Date.now(), title, status, episodes, poster: '' };
+
+                if (status === 'emision') {
+                    const banner1Link = document.getElementById('new-banner1-link').value.trim() || 'https://t.me/+';
+                    const banner2Link = document.getElementById('new-banner2-link').value.trim() || 'https://t.me/+';
+                    newSeries.banner1Link = banner1Link;
+                    newSeries.banner2Link = banner2Link;
+                } else {
+                    newSeries.link = document.getElementById('new-complete-link').value.trim() || 'https://t.me/+';
+                }
+
+                seriesData.unshift(newSeries);
+                closeAddModal();
+                setCategory('all', document.querySelectorAll('.category-tab')[0]);
             }
-
-            seriesData.unshift(newSeries);
-
-            renderSeries();
-            closeAddModal();
-
-            document.getElementById('new-title').value = '';
-            document.getElementById('new-episodes').value = '1';
-            document.getElementById('new-banner1-link').value = '';
-            document.getElementById('new-banner2-link').value = '';
-            document.getElementById('new-complete-link').value = '';
         }
 
-        function executeFinalRedirect() {
-            const urlToOpen = activeChannelLink;
-            clearChapterTimers();
-            isAdPlaying = false;
-            document.getElementById('modal').classList.remove('active');
-            document.getElementById('ad-container').style.display = 'none';
-            document.getElementById('ver-episodio-btn').style.display = 'none';
-            openExternalTarget(urlToOpen);
+        function showUnlockButton(adContainer, unlockBtn, statusText, message) {
+            adContainer.style.display = 'block';
+            statusText.innerText = message;
+            unlockBtn.style.display = 'block';
         }
 
-        // Flujo principal: solo Adsgram Reward/Video (54665) y habilitación directa del botón
-        function openChapter(channelLink, episode) {
+        function openChapter(channelLink, chapterNum) {
             if (isAdPlaying) return;
 
+            if (!channelLink || channelLink === 'https://t.me/+' || channelLink === 'https://t.me/') {
+                alert('Este enlace aún está pendiente por configurar.');
+                return;
+            }
+
+            isAdPlaying = true;
+            const currentToken = ++chapterSessionToken;
             clearChapterTimers();
-            chapterSessionToken += 1;
-            const currentToken = chapterSessionToken;
 
             activeChannelLink = channelLink;
-            isAdPlaying = true;
 
             const adContainer = document.getElementById('ad-container');
             const statusText = document.getElementById('ad-status-text');
-            const verEpBtn = document.getElementById('ver-episodio-btn');
+            const unlockBtn = document.getElementById('ver-episodio-btn');
 
             adContainer.style.display = 'block';
-            statusText.innerText = '🍿 Cargando anuncio...';
-            verEpBtn.style.display = 'none';
-            verEpBtn.disabled = false;
+            unlockBtn.style.display = 'none';
+            statusText.innerText = '🎬 Reproduciendo anuncio de video...';
 
-            let adFinished = false;
+            const controller = AdController || getAdController("54665");
 
-            const showButtonState = (noAdsFallback = false) => {
-                if (currentToken !== chapterSessionToken || adFinished) return;
-                adFinished = true;
-                isAdPlaying = false;
-                clearChapterTimers();
-                statusText.innerText = noAdsFallback
-                    ? `⚠️ Sin anuncios disponibles ahora. Capítulo ${episode} listo.`
-                    : `✅ Capítulo ${episode} listo para abrir.`;
-                verEpBtn.style.display = 'block';
-                verEpBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            };
+            if (controller && typeof controller.show === "function") {
+                chapterHardTimeout = setTimeout(() => {
+                    if (currentToken !== chapterSessionToken) return;
+                    isAdPlaying = false;
+                    showUnlockButton(adContainer, unlockBtn, statusText, '✅ Listo para continuar');
+                }, 15000);
 
-            chapterHardTimeout = setTimeout(() => showButtonState(false), 31000);
-
-            const activeRewardAd = getAdController("54665") || AdController;
-            if (activeRewardAd && typeof activeRewardAd.show === "function") {
-                activeRewardAd.show()
-                    .then(() => showButtonState(false))
-                    .catch(() => showButtonState(true));
+                controller.show().then(() => {
+                    if (currentToken !== chapterSessionToken) return;
+                    clearChapterTimers();
+                    isAdPlaying = false;
+                    showUnlockButton(adContainer, unlockBtn, statusText, '✅ Anuncio completado. Ya puedes ver el contenido.');
+                }).catch(() => {
+                    if (currentToken !== chapterSessionToken) return;
+                    clearChapterTimers();
+                    isAdPlaying = false;
+                    showUnlockButton(adContainer, unlockBtn, statusText, '✅ Continúa para abrir el contenido.');
+                });
             } else {
-                showButtonState(true);
+                isAdPlaying = false;
+                showUnlockButton(adContainer, unlockBtn, statusText, '✅ Continúa para abrir el contenido.');
             }
         }
 
-        renderSeries();
+        function executeFinalRedirect() {
+            const target = activeChannelLink;
+            closeModal();
+            openExternalTarget(target);
+        }
+
+        renderCatalog();
     </script>
 </body>
 </html>
