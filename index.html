@@ -188,7 +188,7 @@
         <div class="category-tab active" onclick="setCategory('all', this)">Todas</div>
         <div class="category-tab" onclick="setCategory('emision', this)">En Emisión</div>
         <div class="category-tab" onclick="setCategory('finalizada', this)">Completadas</div>
-        <div class="category-tab" onclick="setCategory('peliculas', this)">Películas</div>
+        <div class="category-tab" onclick="setCategory('peliculas', this)">Películas 🎬</div>
         <div class="category-tab" onclick="setCategory('social', this)">Grupo oficial en las redes 🌐</div>
     </div>
 
@@ -201,13 +201,8 @@
             <div class="social-zone-title">🌐 Grupo Oficial en las Redes</div>
             <div class="social-zone-subtitle">Únete a nuestra comunidad oficial en las diferentes plataformas para no perderte ningún estreno ni novedad:</div>
 
-            <a href="https://www.facebook.com/share/19peVwWbXz/" target="_blank" class="social-option" onclick="openSocialLink(event, 'https://www.facebook.com/share/19peVwWbXz/')">
-                <span> Facebook Oficial</span>
-                <span style="font-size: 0.8rem; color: var(--accent-color);">Visitar ➔</span>
-            </a>
-
-            <a href="https://www.tiktok.com/@turktutkusu?_r=1&_t=ZS-9B3EuF5j6Oa" target="_blank" class="social-option" onclick="openSocialLink(event, 'https://www.tiktok.com/@turktutkusu?_r=1&_t=ZS-9B3EuF5j6Oa')">
-                <span> TikTok (Türk Tutkusu)</span>
+            <a href="https://www.tiktok.com/@pasionturcatv" target="_blank" class="social-option" onclick="openSocialLink(event, 'https://www.tiktok.com/@pasionturcatv')">
+                <span> TikTok (@pasionturcatv)</span>
                 <span style="font-size: 0.8rem; color: var(--accent-color);">Visitar ➔</span>
             </a>
 
@@ -372,14 +367,14 @@
         const seriesData = [
             // Series principales en el orden prioritario solicitado
             { id: 'uzaksehir', title: 'Uzak Şehir T3', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+8r2o0XXoBCtiZWRh', banner2Link: 'https://t.me/+H7k3D6FAwug2MGYx', poster: baseUrl + 'uzaksehir3.jpg' },
-            { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+DA7cEByISEoyNDE5', banner2Link: 'https://t.me/+3b0R9PJtgFc5MDFh', poster: baseUrl + 'Esref.jpg' },
+            { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 2, banner1Link: 'https://t.me/+DA7cEByISEoyNDE5', banner2Link: 'https://t.me/+3b0R9PJtgFc5MDFh', poster: baseUrl + 'Esref.jpg' },
             { id: 'karakuyu', title: 'Karakuyu', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+Z-RQDPX2sNxkY2Zh', banner2Link: 'https://t.me/+', poster: baseUrl + 'Karakuyu.jpg' },
             { id: 'gunesligunler', title: 'Gunesli Gunler', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+aBy6RRbDioE1NjUx', banner2Link: 'https://t.me/+', poster: baseUrl + 'Gunesli Gunler.jpg' },
             { id: 'arafta2', title: 'Arafta T2', status: 'emision', episodes: 51, banner1Link: 'https://t.me/+d_wWBxst1bA3Zjhh', banner2Link: 'https://t.me/+pLxw4RXS9vE0YTc5', poster: baseUrl + 'arafta2.jpg' },
             { id: 'tasacakbudeniz2', title: 'Tusacak bu deniz T2', status: 'emision', episodes: 12, banner1Link: 'https://t.me/+FZGSTT9sjv5lNmQx', banner2Link: 'https://t.me/+lEYenuKLJztkNjBh', poster: baseUrl + 'tasacakbudeniz2.jpg' },
             { id: 'gullergunahlar', title: 'Güller ve Günahlar 2', status: 'emision', episodes: 14, banner1Link: 'https://t.me/+GvwaWDA6ywRhNjgx', banner2Link: 'https://t.me/+sgrRg_6eJokzYjJh', poster: baseUrl + 'gullervegunahlar2.jpg' },
             { id: 'sasazyaz', title: 'Sasaz Yaz', status: 'emision', episodes: 4, banner1Link: 'https://t.me/+y7OjDA2hLCdlNjgx', banner2Link: 'https://t.me/+LAidpp0-2gBiM2Mx', poster: baseUrl + 'yaz.jpg' },
-            { id: 'yeralti2', title: 'Yeralti T2', status: 'emision', episodes: 12, banner1Link: 'https://t.me/+J2xmlTcxo-ljMjI5', banner2Link: 'https://t.me/+pi35KULn2tthNDIx', poster: baseUrl + 'yeralti2.jpg' },
+            { id: 'yeralti2', title: 'Yeralti 2', status: 'emision', episodes: 12, banner1Link: 'https://t.me/+J2xmlTcxo-ljMjI5', banner2Link: 'https://t.me/+pi35KULn2tthNDIx', poster: baseUrl + 'yeralti2.jpg' },
             { id: 'anneyarisi', title: 'Anne Yarisi', status: 'emision', episodes: 13, banner1Link: 'https://t.me/+iyUMKrhOs1lkODdh', banner2Link: 'https://t.me/+gfxdm3nRBQpkMmMx', poster: baseUrl + 'anneyarisi.jpg' },
             { id: 'daha17', title: 'DAHA17 T1', status: 'emision', episodes: 30, banner1Link: 'https://t.me/+T8juWw8OoY00NmY5', banner2Link: 'https://t.me/+8byaYGNbIDpmMTY5', poster: baseUrl + 'daha17.jpg' },
 
@@ -397,13 +392,14 @@
             { id: 'gunesindogduguyor', title: 'Güneşin Doğduğu Yer', status: 'emision', episodes: 13, banner1Link: 'https://t.me/+y2xQxm83bSJkZGQx', banner2Link: 'https://t.me/+abyIRQIqnYw5NDEx', poster: baseUrl + 'GunesinDogduguYer.jpg' },
             { id: 'altiustuistanbul', title: 'Altı Üstü İstanbul', status: 'emision', episodes: 26, banner1Link: 'https://t.me/+OpwlCdNAR4s4Mjg5', banner2Link: 'https://t.me/+y5VtRHGfoUswMzgx', poster: baseUrl + 'altiustuistambul1.jpg' },
             { id: 'sevdanbirates1', title: 'Sevdan Bir Ates', status: 'emision', episodes: 16, banner1Link: 'https://t.me/+dx29iLTf4RRlZDJh', banner2Link: 'https://t.me/+XBHRFHhky2MxZWI5', poster: baseUrl + 'sevdanbirates1.jpg' },
-            { id: 'tuzlukahve', title: 'Tuzlu Kahve', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+Z7OJwyH4zGNiNjJh', banner2Link: 'https://t.me/+c9wQ6VzuF-NkZDFh', poster: baseUrl + 'tuzlukahve.jpg' },
+            { id: 'tuzlukahve', title: 'Tuzlu Kahve', status: 'emision', episodes: 16, banner1Link: 'https://t.me/+Z7OJwyH4zGNiNjJh', banner2Link: 'https://t.me/+c9wQ6VzuF-NkZDFh', poster: baseUrl + 'tuzlukahve.jpg' },
             { id: 'haysiyet', title: 'Haysiyet', status: 'emision', episodes: 13, banner1Link: 'https://t.me/+n6KEVjucVPM1ZjVh', banner2Link: 'https://t.me/+k0r7HsX3zPdjYWEx', poster: baseUrl + 'haysiyet.jpg' },
             { id: 'ellaberintodelasmariposas', title: 'El laberinto de las mariposas', status: 'emision', episodes: 6, banner1Link: 'https://t.me/+jLtfIwVc1-I0OTQx', banner2Link: 'https://t.me/+VuR1C9F1Kzg2ZjE5', poster: baseUrl + 'ELLABERINTO.jpg' }
         ];
 
         // Listado de series completas / finalizadas (un solo enlace)
         const completedSeriesData = [
+            { id: 'bize_bir_sey_olmaz', title: 'Bize Bir Şey Olmaz', status: 'finalizada', episodes: 1, link: 'https://t.me/+B3lA9dA4bjM4MzQ5', poster: baseUrl + 'ESTAR.jpg' },
             { id: 'sevdamkaradeniz', title: 'Sevdam Karadeniz', status: 'finalizada', episodes: 4, link: 'https://t.me/+E4kFF6fC8tphNmQx', banner2Link: 'https://t.me/+2xHo8KH1IR8wYzgx', poster: baseUrl + 'sevdamkaradeniz.jpg' },
             { id: 'baskalarininhayati', title: 'Başkalarının Hayatı', status: 'finalizada', episodes: 10, link: 'https://t.me/+VVhz_zbiGKdiMTZh', banner2Link: 'https://t.me/+EyUPG22tFMBjNjg5', poster: baseUrl + 'baskalarininhayati.jpg' },
             { id: 'muhtemel1', title: 'Muhtemel ASK', status: 'finalizada', episodes: 26, link: 'https://t.me/+YQy7hCaHYExkOTZh', banner2Link: 'https://t.me/+lKj8tnDm2i4zZTZh', poster: baseUrl + 'muhtemelask.jpg' },
@@ -416,21 +412,26 @@
             { id: 'gozlerikaradeniz', title: 'Gozleri KaraDeniz', status: 'finalizada', episodes: 16, link: 'https://t.me/+wBJQ_zkSCgA3ZmI5', poster: baseUrl + 'GozleriKaraDeniz.jpg' },
             { id: 'ayniyagmuraltinda', title: 'Aynı yağmur altında', status: 'finalizada', episodes: 7, link: 'https://t.me/+RO-tOt9joNUyNjgx', poster: baseUrl + 'ayniyagmuraltinda.jpg' },
             { id: 'asktaht', title: 'Ask ve Taht', status: 'finalizada', episodes: 5, link: 'https://t.me/+fsxUvsmHVYhhNTA5', poster: baseUrl + 'askvetaht.jpg' },
-            { id: 'abi2', title: 'ABI T2', status: 'finalizada', episodes: 5, link: 'https://t.me/+oRSGcPqWYjI5NTAx', poster: baseUrl + 'abi.jpg' },
+            { id: 'abi2', title: 'ABI 2', status: 'finalizada', episodes: 5, link: 'https://t.me/+oRSGcPqWYjI5NTAx', poster: baseUrl + 'abi.jpg' },
             { id: 'mercankosk', title: 'Mercan Kosk', status: 'finalizada', episodes: 7, link: 'https://t.me/+SgkFOzeAQk0yNTZh', poster: baseUrl + 'mercankosk.jpg' },
             { id: 'doganinkanunu', title: 'Doganin Kanunu T1', status: 'finalizada', episodes: 13, link: 'https://t.me/+YhgLoH6sie45NDMx', poster: baseUrl + 'doganinkanunu.jpg' },
-            { id: 'esrefruya1', title: 'ESREF RUYA T1', status: 'finalizada', episodes: 13, link: 'https://t.me/+TDV2r4oXvd8yYjA5', poster: baseUrl + 'esrefruya1.jpg' },
-            { id: 'esrefruya2', title: 'ESREF RUYA T2', status: 'finalizada', episodes: 34, link: 'https://t.me/+QCxp935kiVVhNzQx', poster: baseUrl + 'esrefruya2.jpg' },
-            { id: 'halef1', title: 'Halef T1', status: 'finalizada', episodes: 35, link: 'https://t.me/+plbLK3zPUuNlYTZh', poster: baseUrl + 'halef1.jpg' },
+            { id: 'esrefruya', title: 'Esref Ruya ', status: 'finalizada', episodes: 13, link: 'https://t.me/+TDV2r4oXvd8yYjA5', poster: baseUrl + 'esrefruya1.jpg' },
+            { id: 'esrefruya2', title: 'Esref Ruya 2', status: 'finalizada', episodes: 34, link: 'https://t.me/+QCxp935kiVVhNzQx', poster: baseUrl + 'esrefruya2.jpg' },
+            { id: 'halef', title: 'Halef ', status: 'finalizada', episodes: 35, link: 'https://t.me/+plbLK3zPUuNlYTZh', poster: baseUrl + 'halef1.jpg' },
             { id: 'tasacakbudeniz', title: 'Tasacak Bu Deniz T1', status: 'finalizada', episodes: 31, link: 'https://t.me/+KqZmk_32HQ1lMmMx', poster: baseUrl + 'tasacakbudeniz1.jpg' },
-            { id: 'yeralti', title: 'YERALTI T1', status: 'finalizada', episodes: 16, link: 'https://t.me/+1QlrMYUwhCViMGUx', poster: baseUrl + 'yeralti1.jpg' },
-            { id: 'sevdiginsensin1', title: 'SEVDIGIN SENSIN T1', status: 'finalizada', episodes: 15, link: 'https://t.me/+LlXBxpfADgxkYzgx', poster: baseUrl + 'sevdigimsensin1.jpg' },
+            { id: 'yeralti', title: 'Yeralti ', status: 'finalizada', episodes: 16, link: 'https://t.me/+1QlrMYUwhCViMGUx', poster: baseUrl + 'yeralti1.jpg' },
+            { id: 'sevdiginsensin', title: 'Sevdigim Sensin ', status: 'finalizada', episodes: 15, link: 'https://t.me/+LlXBxpfADgxkYzgx', poster: baseUrl + 'sevdigimsensin1.jpg' },
             { id: 'sahipsizler1', title: 'Sahipsizler T1', status: 'finalizada', episodes: 28, link: 'https://t.me/+lxtlGo_JTiswNTE5', poster: baseUrl + 'SAHI.jpg' }
         ];
 
         // Películas: audioType puede ser 'doblada' o 'subtitulada'
         const moviesData = [
-            { id: 'yaz_evi', title: 'Yaz Evi', audioType: 'doblada', link: 'https://t.me/+esg5NyXUAuIzMWIx', poster: baseUrl + 'playa.jpg' },
+            { id: 'metruk_adam', title: 'Metruk Adam', audioType: 'doblada', link: 'https://t.me/+IraYmvL5d0QwZjQx', poster: baseUrl + 'UN.jpg' },
+            { id: 'ozel_ders', title: 'Özel Ders', audioType: 'doblada', link: 'https://t.me/+4Ts70khEwb44Njcx', poster: baseUrl + 'CLA.jpg' },
+            { id: 'istanbul_icin_son_cagri', title: 'İstanbul İçin Son Çağrı', audioType: 'doblada', link: 'https://t.me/+mN9MfSqGtE9lY2Y5', poster: baseUrl + 'aUltim.jpg' },
+            { id: 'ask_sadece_bir_an', title: 'Aşk Sadece Bir An', audioType: 'statusLabel: 'Turco', link: 'https://t.me/+K0-2WGyV9lFhZTkx', poster: baseUrl + 'ASK.jpg' },
+            { id: 'tam_bir_centilmen', title: 'Tam Bir Centilmen', audioType: 'doblada', link: 'https://t.me/+wsHrM69XzPU1ZmQx', poster: baseUrl + 'AUTEN.jpg' },
+            { id: 'yaz_evi', title: 'Yaz Evi', audioType: 'subtitulada', link: 'https://t.me/+esg5NyXUAuIzMWIx', poster: baseUrl + 'playa.jpg' },
             { id: 'sen_inandir', title: 'Sen İnandır', audioType: 'doblada', link: 'https://t.me/+zW2O2w3GSso4YTg5', poster: baseUrl + 'dir.jpg' },
             { id: 'ask_taktikleri_2', title: 'Aşk Taktikleri 2', audioType: 'doblada', link: 'https://t.me/+tMNOGgQO610zYjMx', poster: baseUrl + 'ta2.jpg' },
             { id: 'ask_taktikleri', title: 'Aşk Taktikleri', audioType: 'doblada', link: 'https://t.me/+JTNwvQIHM080NWUx', poster: baseUrl + 'ta.jpg' },
