@@ -1,4 +1,4 @@
-   <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -148,7 +148,6 @@
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
         .close-btn { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
         .chapters-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
-        .sections-divider { margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: #ffffff; }
         .chapter-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.2); padding: 12px 15px; border-radius: 10px; color: #fff; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.88rem; }
         .ad-countdown { text-align: center; padding: 12px; background: rgba(168, 85, 247, 0.1); border-radius: 10px; margin-bottom: 15px; border: 1px dashed var(--accent-color); }
 
@@ -374,7 +373,7 @@
             // Series principales en el orden prioritario solicitado
             { id: 'uzaksehir', title: 'Uzak Şehir T3', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+8r2o0XXoBCtiZWRh', banner2Link: 'https://t.me/+H7k3D6FAwug2MGYx', poster: baseUrl + 'uzaksehir3.jpg' },
             { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 2, banner1Link: 'https://t.me/+DA7cEByISEoyNDE5', banner2Link: 'https://t.me/+3b0R9PJtgFc5MDFh', poster: baseUrl + 'Esref.jpg' },
-            { id: 'karakuyu', title: 'Karakuyu', status: 'emision', episodes: 2, banner1Link: 'https://t.me/+aBy6RRbDioE1NjUx', banner2Link: '', poster: baseUrl + 'Karakuyu.jpg' },
+            { id: 'karakuyu', title: 'Karakuyu', status: 'emision', episodes: 2, banner1Link: 'https://t.me/+FxnOBeN3iqU1Nzc5', banner2Link: 'https://t.me/+Z-RQDPX2sNxkY2Zh', poster: baseUrl + 'Karakuyu.jpg' },
             { id: 'gunesligunler', title: 'Gunesli Gunler', status: 'emision', episodes: 2, banner1Link: 'https://t.me/+0l6ajXV2yapjYTU5', banner2Link: 'https://t.me/+aBy6RRbDioE1NjUx', poster: baseUrl + 'Gunesli Gunler.jpg' },
             { id: 'arafta2', title: 'Arafta T2', status: 'emision', episodes: 51, banner1Link: 'https://t.me/+d_wWBxst1bA3Zjhh', banner2Link: 'https://t.me/+pLxw4RXS9vE0YTc5', poster: baseUrl + 'arafta2.jpg' },
             { id: 'tasacakbudeniz2', title: 'Tusacak bu deniz T2', status: 'emision', episodes: 12, banner1Link: 'https://t.me/+FZGSTT9sjv5lNmQx', banner2Link: 'https://t.me/+lEYenuKLJztkNjBh', poster: baseUrl + 'tasacakbudeniz2.jpg' },
@@ -626,7 +625,7 @@
                 const prevEpLink = serie.banner2Link || newEpLink;
 
                 container.innerHTML += `
-                    <div class="chapter-btn" onclick="openChapter('${encodeURIComponent(newEpLink)}', ${serie.episodes})">
+                    <div class="chapter-btn" onclick="openChapter('${encodeURIComponent(newEpLink)}', 'Nuevo')">
                         <span>Nuevo capítulo</span>
                         <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                     </div>
@@ -638,18 +637,6 @@
                         <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                     </div>
                 `;
-
-                if (serie.episodes > 1 && isValidTelegramLink(prevEpLink)) {
-                    container.innerHTML += `<div class="sections-divider">Listado</div>`;
-                    for (let i = serie.episodes - 1; i >= 1; i--) {
-                        container.innerHTML += `
-                            <div class="chapter-btn" onclick="openChapter('${encodeURIComponent(prevEpLink)}', ${i})">
-                                <span>Capítulo ${i}</span>
-                                <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
-                            </div>
-                        `;
-                    }
-                }
             } else {
                 const completeUrl = serie.link || serie.banner1Link || serie.banner2Link || '';
                 for (let i = serie.episodes; i >= 1; i--) {
