@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -126,6 +126,7 @@
         .badge-finalizada { background: rgba(255, 255, 255, 0.25); color: #fff; }
         .badge-doblada { background: #3b82f6; color: #fff; }
         .badge-subtitulada { background: var(--accent-color); color: #fff; }
+        .badge-turco { background: #f59e0b; color: #000; }
 
         .card-info { padding: 10px; background-color: #000000; }
         .card-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -259,7 +260,7 @@
                 </div>
                 <div class="form-group"><label>Capítulos</label><input type="number" id="new-episodes" class="form-input" value="1"></div>
                 <div id="emision-links-fields">
-                    <div class="form-group"><label>Enlace Banner 1 (Capítulo nuevo)</label><input type="text" id="new-banner1-link" class="form-input" placeholder="https://t.me/..."></div>
+                    <div class="form-group"><label>Enlace Banner 1 (Nuevo capítulo)</label><input type="text" id="new-banner1-link" class="form-input" placeholder="https://t.me/..."></div>
                     <div class="form-group"><label>Enlace Banner 2 (Capítulos anteriores - editable)</label><input type="text" id="new-banner2-link" class="form-input" placeholder="https://t.me/+"></div>
                 </div>
                 <div id="finalizada-link-field" style="display: none;">
@@ -301,17 +302,22 @@
 
         let isAdPlaying = false;
 
+        function isValidTelegramLink(url) {
+            return typeof url === 'string' && url.trim().length > 13 && url.trim() !== 'https://t.me/+' && url.trim() !== 'https://t.me/';
+        }
+
         function openExternalTarget(targetUrl) {
-            if (!targetUrl || targetUrl === "https://t.me/+" || targetUrl === "https://t.me/") {
+            if (!isValidTelegramLink(targetUrl)) {
                 alert("Este elemento aún no tiene un enlace configurado.");
                 return;
             }
-            if (tg && typeof tg.openTelegramLink === "function" && targetUrl.includes("t.me/")) {
-                tg.openTelegramLink(targetUrl);
+            const cleanUrl = targetUrl.trim();
+            if (tg && typeof tg.openTelegramLink === "function" && cleanUrl.includes("t.me/")) {
+                tg.openTelegramLink(cleanUrl);
             } else if (tg && typeof tg.openLink === "function") {
-                tg.openLink(targetUrl);
+                tg.openLink(cleanUrl);
             } else {
-                window.open(targetUrl, '_blank');
+                window.open(cleanUrl, '_blank');
             }
         }
 
@@ -361,9 +367,9 @@
         }
         document.body.addEventListener('click', unlockAudio, { once: true });
 
-        // Series en emisión (y catálogo general):
-        // - banner1Link: enlace del capítulo más actual (arriba: "Nuevo capítulo")
-        // - banner2Link: enlace del canal de capítulos anteriores (abajo: "Capítulos anteriores") — editable si queda en "https://t.me/+"
+        // Series en emisión:
+        // - banner1Link: enlace del capítulo más actual ("Nuevo capítulo")
+        // - banner2Link: enlace del canal de capítulos anteriores ("Capítulos anteriores")
         const seriesData = [
             // Series principales en el orden prioritario solicitado
             { id: 'uzaksehir', title: 'Uzak Şehir T3', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+8r2o0XXoBCtiZWRh', banner2Link: 'https://t.me/+H7k3D6FAwug2MGYx', poster: baseUrl + 'uzaksehir3.jpg' },
@@ -386,9 +392,8 @@
             // Serie en emisión
             { id: 'kizilcikserbetit4', title: 'Kizilcik Serbeti T5', status: 'emision', episodes: 48, banner1Link: 'https://t.me/+SkGRTdqTWY42ZjMx', banner2Link: 'https://t.me/+OvBKJTxtUpZiZmFh', poster: baseUrl + 'SORBETE.jpg' },
 
-            // Resto de las series
+            // Resto de las series en emisión
             { id: 'evlilikguzel', title: 'Evlilik Guzeldir', status: 'emision', episodes: 15, banner1Link: 'https://t.me/+OSx1AgT5Tik1NmIx', banner2Link: 'https://t.me/+kgExQ8EUDdgyMzZh', poster: baseUrl + 'evelikguzeldir.jpg' },
-            { id: 'sevdigimsensin2', title: 'Sevdigim sensin T2', status: 'finalizada', episodes: 15, banner1Link: 'https://t.me/+O4XoZp7yW002NTZh', banner2Link: 'https://t.me/+nZ1OxjeKFJc0Nzcx', poster: baseUrl + 'sevdigimsensin2.jpg' },
             { id: 'gunesindogduguyor', title: 'Güneşin Doğduğu Yer', status: 'emision', episodes: 14, banner1Link: 'https://t.me/+y2xQxm83bSJkZGQx', banner2Link: 'https://t.me/+abyIRQIqnYw5NDEx', poster: baseUrl + 'GunesinDogduguYer.jpg' },
             { id: 'altiustuistanbul', title: 'Altı Üstü İstanbul', status: 'emision', episodes: 26, banner1Link: 'https://t.me/+OpwlCdNAR4s4Mjg5', banner2Link: 'https://t.me/+y5VtRHGfoUswMzgx', poster: baseUrl + 'altiustuistambul1.jpg' },
             { id: 'sevdanbirates1', title: 'Sevdan Bir Ates', status: 'emision', episodes: 16, banner1Link: 'https://t.me/+dx29iLTf4RRlZDJh', banner2Link: 'https://t.me/+XBHRFHhky2MxZWI5', poster: baseUrl + 'sevdanbirates1.jpg' },
@@ -397,8 +402,9 @@
             { id: 'ellaberintodelasmariposas', title: 'El laberinto de las mariposas', status: 'emision', episodes: 6, banner1Link: 'https://t.me/+jLtfIwVc1-I0OTQx', banner2Link: 'https://t.me/+VuR1C9F1Kzg2ZjE5', poster: baseUrl + 'ELLABERINTO.jpg' }
         ];
 
-        // Listado de series completas / finalizadas (un solo enlace)
+        // Listado de series completas / finalizadas
         const completedSeriesData = [
+            { id: 'sevdigimsensin2', title: 'Sevdigim sensin T2', status: 'finalizada', episodes: 15, link: 'https://t.me/+O4XoZp7yW002NTZh', banner2Link: 'https://t.me/+nZ1OxjeKFJc0Nzcx', poster: baseUrl + 'sevdigimsensin2.jpg' },
             { id: 'bize_bir_sey_olmaz', title: 'Bize Bir Şey Olmaz', status: 'finalizada', episodes: 8, link: 'https://t.me/+B3lA9dA4bjM4MzQ5', poster: baseUrl + 'ESTAR.jpg' },
             { id: 'sevdamkaradeniz', title: 'Sevdam Karadeniz', status: 'finalizada', episodes: 4, link: 'https://t.me/+E4kFF6fC8tphNmQx', banner2Link: 'https://t.me/+2xHo8KH1IR8wYzgx', poster: baseUrl + 'sevdamkaradeniz.jpg' },
             { id: 'baskalarininhayati', title: 'Başkalarının Hayatı', status: 'finalizada', episodes: 10, link: 'https://t.me/+VVhz_zbiGKdiMTZh', banner2Link: 'https://t.me/+EyUPG22tFMBjNjg5', poster: baseUrl + 'baskalarininhayati.jpg' },
@@ -424,7 +430,7 @@
             { id: 'sahipsizler1', title: 'Sahipsizler T1', status: 'finalizada', episodes: 28, link: 'https://t.me/+lxtlGo_JTiswNTE5', poster: baseUrl + 'SAHI.jpg' }
         ];
 
-        // Películas: audioType puede ser 'doblada' o 'subtitulada'
+        // Películas: audioType puede ser 'doblada', 'subtitulada' o 'Turco'
         const moviesData = [
             { id: 'metruk_adam', title: 'Metruk Adam', audioType: 'doblada', link: 'https://t.me/+IraYmvL5d0QwZjQx', poster: baseUrl + 'UN.jpg' },
             { id: 'ozel_ders', title: 'Özel Ders', audioType: 'doblada', link: 'https://t.me/+4Ts70khEwb44Njcx', poster: baseUrl + 'CLA.jpg' },
@@ -489,6 +495,17 @@
             return [...seriesData, ...completedSeriesData];
         }
 
+        function getMovieBadge(movie) {
+            const raw = (movie.statusLabel || movie.audioType || '').toLowerCase();
+            if (raw === 'doblada' || raw === 'doblado') {
+                return { cls: 'badge-doblada', text: 'Doblada' };
+            }
+            if (raw === 'turco') {
+                return { cls: 'badge-turco', text: 'Turco' };
+            }
+            return { cls: 'badge-subtitulada', text: movie.statusLabel || 'Subtitulada' };
+        }
+
         function renderCatalog() {
             const grid = document.getElementById('catalog-grid');
             const searchQuery = document.getElementById('search').value.toLowerCase();
@@ -501,19 +518,17 @@
                     return;
                 }
                 filteredMovies.forEach(m => {
-                    const isDoblada = m.audioType === 'doblada';
-                    const badgeClass = isDoblada ? 'badge-doblada' : 'badge-subtitulada';
-                    const badgeText = m.statusLabel || (isDoblada ? 'Doblada' : 'Subtitulada');
+                    const badge = getMovieBadge(m);
                     const bgStyle = m.poster ? `background-image: url('${m.poster}')` : `background: #1a0f28`;
 
                     grid.innerHTML += `
                         <div class="card" onclick="openMovie('${m.id}')">
                             <div class="card-img-container" style="${bgStyle}">
-                                <span class="badge ${badgeClass}">${badgeText}</span>
+                                <span class="badge ${badge.cls}">${badge.text}</span>
                             </div>
                             <div class="card-info">
                                 <div class="card-title">${m.title}</div>
-                                <div class="card-subtitle">Película • ${badgeText}</div>
+                                <div class="card-subtitle">Película • ${badge.text}</div>
                             </div>
                         </div>
                     `;
@@ -581,14 +596,14 @@
             const movie = moviesData.find(m => m.id === id);
             if (!movie) return;
 
-            const audioText = movie.statusLabel || (movie.audioType === 'doblada' ? 'Doblada' : 'Subtitulada');
+            const badge = getMovieBadge(movie);
             document.getElementById('modal-title').innerText = movie.title;
-            document.getElementById('modal-subtitle').innerText = `Película • ${audioText}`;
+            document.getElementById('modal-subtitle').innerText = `Película • ${badge.text}`;
 
             const container = document.getElementById('chapters-container');
             container.innerHTML = `
-                <div class="chapter-btn" onclick="openChapter('${movie.link}', 'Película')">
-                    <span>Ver película (${audioText})</span>
+                <div class="chapter-btn" onclick="openChapter('${encodeURIComponent(movie.link)}', 'Película')">
+                    <span>Ver película (${badge.text})</span>
                     <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                 </div>
             `;
@@ -601,36 +616,34 @@
             if (!serie) return;
 
             document.getElementById('modal-title').innerText = serie.title;
-            document.getElementById('modal-subtitle').innerText = serie.status === 'finalizada' ? 'Serie Completa' : '';
+            document.getElementById('modal-subtitle').innerText = serie.status === 'finalizada' ? 'Serie Completa' : 'En Emisión';
 
             const container = document.getElementById('chapters-container');
             container.innerHTML = '';
 
-            const primaryLink = serie.banner1Link || serie.link || serie.banner2Link || '';
-            const secondaryLink = serie.banner2Link || '';
-
             if (serie.status === 'emision') {
+                const newEpLink = serie.banner1Link || serie.link || '';
+                const prevEpLink = serie.banner2Link || newEpLink;
+
                 container.innerHTML += `
-                    <div class="chapter-btn" onclick="openChapter('${primaryLink}', ${serie.episodes})">
+                    <div class="chapter-btn" onclick="openChapter('${encodeURIComponent(newEpLink)}', ${serie.episodes})">
                         <span>Nuevo capítulo</span>
                         <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                     </div>
                 `;
 
-                if (secondaryLink) {
-                    container.innerHTML += `
-                        <div class="chapter-btn" onclick="openChapter('${secondaryLink}', 'Anteriores')">
-                            <span>Capítulos anteriores</span>
-                            <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
-                        </div>
-                    `;
-                }
+                container.innerHTML += `
+                    <div class="chapter-btn" onclick="openChapter('${encodeURIComponent(prevEpLink)}', 'Anteriores')">
+                        <span>Capítulos anteriores</span>
+                        <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
+                    </div>
+                `;
 
-                if (serie.episodes > 1 && secondaryLink && secondaryLink !== 'https://t.me/+') {
+                if (serie.episodes > 1 && isValidTelegramLink(prevEpLink)) {
                     container.innerHTML += `<div class="sections-divider">Listado</div>`;
                     for (let i = serie.episodes - 1; i >= 1; i--) {
                         container.innerHTML += `
-                            <div class="chapter-btn" onclick="openChapter('${secondaryLink}', ${i})">
+                            <div class="chapter-btn" onclick="openChapter('${encodeURIComponent(prevEpLink)}', ${i})">
                                 <span>Capítulo ${i}</span>
                                 <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                             </div>
@@ -641,7 +654,7 @@
                 const completeUrl = serie.link || serie.banner1Link || serie.banner2Link || '';
                 for (let i = serie.episodes; i >= 1; i--) {
                     container.innerHTML += `
-                        <div class="chapter-btn" onclick="openChapter('${completeUrl}', ${i})">
+                        <div class="chapter-btn" onclick="openChapter('${encodeURIComponent(completeUrl)}', ${i})">
                             <span>Capítulo ${i}</span>
                             <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
                         </div>
@@ -705,7 +718,7 @@
                     const banner2Link = document.getElementById('new-banner2-link').value.trim() || 'https://t.me/+';
                     seriesData.unshift({ id: 'serie_' + Date.now(), title, status, episodes, banner1Link, banner2Link, poster: '' });
                     closeAddModal();
-                    setCategory('all', document.querySelectorAll('.category-tab')[0]);
+                    setCategory('emision', document.querySelectorAll('.category-tab')[1]);
                 } else {
                     const link = document.getElementById('new-complete-link').value.trim() || 'https://t.me/+';
                     completedSeriesData.unshift({ id: 'serie_' + Date.now(), title, status, episodes, link, poster: '' });
@@ -721,10 +734,11 @@
             unlockBtn.style.display = 'block';
         }
 
-        function openChapter(channelLink, chapterNum) {
+        function openChapter(encodedLink, chapterNum) {
             if (isAdPlaying) return;
 
-            if (!channelLink || channelLink === 'https://t.me/+' || channelLink === 'https://t.me/') {
+            const channelLink = decodeURIComponent(encodedLink || '');
+            if (!isValidTelegramLink(channelLink)) {
                 alert('Este enlace aún está pendiente por configurar.');
                 return;
             }
