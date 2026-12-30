@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -166,6 +166,7 @@
         <video id="video-all" class="bg-video active" autoplay loop playsinline muted></video>
         <video id="video-emision" class="bg-video" autoplay loop playsinline muted></video>
         <video id="video-finalizada" class="bg-video" autoplay loop playsinline muted></video>
+        <video id="video-miniseries" class="bg-video" autoplay loop playsinline muted></video>
         <video id="video-peliculas" class="bg-video" autoplay loop playsinline muted></video>
     </div>
 
@@ -180,7 +181,7 @@
             <span style="font-size: 0.85rem; color: #ffffff; font-weight: 500;" id="user-greeting"> ¡Bienvenido!</span>
         </div>
         <div class="search-container" id="search-box-container">
-            <input type="text" id="search" class="search-input" placeholder="Buscar serie o película..." onkeyup="filterCatalog()">
+            <input type="text" id="search" class="search-input" placeholder="Buscar serie, miniserie o película..." onkeyup="filterCatalog()">
         </div>
     </header>
 
@@ -188,6 +189,7 @@
         <div class="category-tab active" onclick="setCategory('all', this)">Todas</div>
         <div class="category-tab" onclick="setCategory('emision', this)">En Emisión</div>
         <div class="category-tab" onclick="setCategory('finalizada', this)">Completadas</div>
+        <div class="category-tab" onclick="setCategory('miniseries', this)">Miniseries</div>
         <div class="category-tab" onclick="setCategory('peliculas', this)">Películas</div>
         <div class="category-tab" onclick="setCategory('social', this)">Grupo oficial en las redes 🌐</div>
     </div>
@@ -238,13 +240,14 @@
     <div class="modal-overlay" id="add-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 style="font-size: 1.1rem; color: #fff;">Agregar Nueva Serie o Película</h2>
+                <h2 style="font-size: 1.1rem; color: #fff;">Agregar Nueva Serie, Miniserie o Película</h2>
                 <button class="close-btn" onclick="closeAddModal()">&times;</button>
             </div>
             <div class="form-group">
                 <label>Tipo</label>
                 <select id="new-type" class="form-select" onchange="toggleFormFields()">
                     <option value="serie">Serie</option>
+                    <option value="miniserie">Miniserie</option>
                     <option value="pelicula">Película</option>
                 </select>
             </div>
@@ -265,6 +268,9 @@
                 <div id="finalizada-link-field" style="display: none;">
                     <div class="form-group"><label>Enlace del Canal (Serie Completa)</label><input type="text" id="new-complete-link" class="form-input" placeholder="https://t.me/..."></div>
                 </div>
+            </div>
+            <div id="miniserie-fields" style="display: none;">
+                <div class="form-group"><label>Enlace de Telegram (Miniserie Completa)</label><input type="text" id="new-miniserie-link" class="form-input" placeholder="https://t.me/..."></div>
             </div>
             <div id="pelicula-fields" style="display: none;">
                 <div class="form-group">
@@ -344,12 +350,14 @@
         const vAll = document.getElementById('video-all');
         const vEmi = document.getElementById('video-emision');
         const vFin = document.getElementById('video-finalizada');
+        const vMini = document.getElementById('video-miniseries');
         const vPel = document.getElementById('video-peliculas');
 
         const bgVideoFile = 'tiktokio.com1797992911_i0VEU9kzE9WaAAcRgUzL.mp4';
         vAll.src = baseUrl + bgVideoFile;
         vEmi.src = baseUrl + bgVideoFile;
         vFin.src = baseUrl + bgVideoFile;
+        vMini.src = baseUrl + bgVideoFile;
         vPel.src = baseUrl + bgVideoFile;
 
         let audioEnabledByUser = false;
@@ -430,6 +438,12 @@
             { id: 'yeralti', title: 'Yeralti T1', status: 'finalizada', episodes: 16, link: 'https://t.me/+1QlrMYUwhCViMGUx', poster: baseUrl + 'yeralti1.jpg' },
             { id: 'sevdiginsensin1', title: 'Sevdigim Sensin T1', status: 'finalizada', episodes: 15, link: 'https://t.me/+LlXBxpfADgxkYzgx', poster: baseUrl + 'sevdigimsensin1.jpg' },
             { id: 'sahipsizler1', title: 'Sahipsizler T1', status: 'finalizada', episodes: 28, link: 'https://t.me/+lxtlGo_JTiswNTE5', poster: baseUrl + 'SAHI.jpg' }
+        ];
+
+        // Miniseries completas
+        const miniSeriesData = [
+            { id: 'cappadocia_fairytale', title: 'Cappadocia Fairytale', status: 'finalizada', statusLabel: 'Completa', link: 'https://t.me/+v4xJwX9VVjxlODlh', poster: baseUrl + 'cap.jpg' },
+            { id: 'tell_me_troy', title: 'Tell Me Troy', status: 'finalizada', statusLabel: 'Completa', link: 'https://t.me/+Pg3YSBGmt0tiYzgx', poster: baseUrl + 'tel.jpg' }
         ];
 
         // Películas: audioType puede ser 'español', 'subtitulada' o 'Turco'
@@ -516,6 +530,31 @@
             const searchQuery = document.getElementById('search').value.toLowerCase();
             grid.innerHTML = '';
 
+            if (currentCategory === 'miniseries') {
+                const filteredMini = miniSeriesData.filter(m => m.title.toLowerCase().includes(searchQuery));
+                if (filteredMini.length === 0) {
+                    grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; padding: 30px; color: rgba(255,255,255,0.75); font-size: 0.9rem;">Aún no hay miniseries cargadas en este apartado.</p>`;
+                    return;
+                }
+                filteredMini.forEach(m => {
+                    const badgeText = m.statusLabel || 'Completa';
+                    const bgStyle = m.poster ? `background-image: url('${m.poster}')` : `background: #1a0f28`;
+
+                    grid.innerHTML += `
+                        <div class="card" onclick="openMiniSeries('${m.id}')">
+                            <div class="card-img-container" style="${bgStyle}">
+                                <span class="badge badge-finalizada">${badgeText}</span>
+                            </div>
+                            <div class="card-info">
+                                <div class="card-title">${m.title}</div>
+                                <div class="card-subtitle">Miniserie • ${badgeText}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                return;
+            }
+
             if (currentCategory === 'peliculas') {
                 const filteredMovies = moviesData.filter(m => m.title.toLowerCase().includes(searchQuery));
                 if (filteredMovies.length === 0) {
@@ -597,6 +636,25 @@
 
         function filterCatalog() { renderCatalog(); }
 
+        function openMiniSeries(id) {
+            const mini = miniSeriesData.find(m => m.id === id);
+            if (!mini) return;
+
+            const statusText = mini.statusLabel || 'Completa';
+            document.getElementById('modal-title').innerText = mini.title;
+            document.getElementById('modal-subtitle').innerText = `Miniserie • ${statusText}`;
+
+            const container = document.getElementById('chapters-container');
+            container.innerHTML = `
+                <div class="chapter-btn" onclick="openChapter('${encodeURIComponent(mini.link)}', 'Miniserie')">
+                    <span>Ver miniserie (${statusText})</span>
+                    <span style="font-size: 0.8rem; color: var(--accent-color);">Abrir en Telegram ➔</span>
+                </div>
+            `;
+
+            document.getElementById('modal').classList.add('active');
+        }
+
         function openMovie(id) {
             const movie = moviesData.find(m => m.id === id);
             if (!movie) return;
@@ -670,6 +728,7 @@
         function toggleFormFields() {
             const type = document.getElementById('new-type').value;
             document.getElementById('serie-fields').style.display = type === 'serie' ? 'block' : 'none';
+            document.getElementById('miniserie-fields').style.display = type === 'miniserie' ? 'block' : 'none';
             document.getElementById('pelicula-fields').style.display = type === 'pelicula' ? 'block' : 'none';
             if (type === 'serie') toggleSeriesLinkFields();
         }
@@ -696,12 +755,17 @@
                 return;
             }
 
-            if (type === 'pelicula') {
+            if (type === 'miniserie') {
+                const link = document.getElementById('new-miniserie-link').value.trim() || 'https://t.me/+';
+                miniSeriesData.unshift({ id: 'mini_' + Date.now(), title, status: 'finalizada', statusLabel: 'Completa', link, poster: '' });
+                closeAddModal();
+                setCategory('miniseries', document.querySelectorAll('.category-tab')[3]);
+            } else if (type === 'pelicula') {
                 const audioType = document.getElementById('new-audio-type').value;
                 const link = document.getElementById('new-movie-link').value.trim() || 'https://t.me/+';
                 moviesData.unshift({ id: 'peli_' + Date.now(), title, audioType, link, poster: '' });
                 closeAddModal();
-                setCategory('peliculas', document.querySelectorAll('.category-tab')[3]);
+                setCategory('peliculas', document.querySelectorAll('.category-tab')[4]);
             } else {
                 const status = document.getElementById('new-status').value;
                 const episodes = parseInt(document.getElementById('new-episodes').value) || 1;
