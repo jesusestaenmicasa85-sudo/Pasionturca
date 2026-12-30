@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -270,7 +270,7 @@
                 <div class="form-group">
                     <label>Audio / Subtítulos</label>
                     <select id="new-audio-type" class="form-select">
-                        <option value="doblada">Español</option>
+                        <option value="español">Español</option>
                         <option value="subtitulada">Subtitulada</option>
                     </select>
                 </div>
@@ -397,12 +397,13 @@
             { id: 'altiustuistanbul', title: 'Altı Üstü İstanbul', status: 'emision', episodes: 27, banner1Link: 'https://t.me/+OpwlCdNAR4s4Mjg5', banner2Link: 'https://t.me/+y5VtRHGfoUswMzgx', poster: baseUrl + 'altiustuistambul1.jpg' },
             { id: 'sevdanbirates1', title: 'Sevdan Bir Ates', status: 'emision', episodes: 16, banner1Link: 'https://t.me/+dx29iLTf4RRlZDJh', banner2Link: 'https://t.me/+XBHRFHhky2MxZWI5', poster: baseUrl + 'sevdanbirates1.jpg' },
             { id: 'tuzlukahve', title: 'Tuzlu Kahve', status: 'emision', episodes: 17, banner1Link: 'https://t.me/+Z7OJwyH4zGNiNjJh', banner2Link: 'https://t.me/+c9wQ6VzuF-NkZDFh', poster: baseUrl + 'tuzlukahve.jpg' },
-            { id: 'haysiyet', title: 'Haysiyet', status: 'finalizada', episodes: 13, banner1Link: 'https://t.me/+n6KEVjucVPM1ZjVh', banner2Link: 'https://t.me/+k0r7HsX3zPdjYWEx', poster: baseUrl + 'haysiyet.jpg' },
             { id: 'ellaberintodelasmariposas', title: 'El laberinto de las mariposas', status: 'emision', episodes: 6, banner1Link: 'https://t.me/+jLtfIwVc1-I0OTQx', banner2Link: 'https://t.me/+VuR1C9F1Kzg2ZjE5', poster: baseUrl + 'ELLABERINTO.jpg' }
         ];
 
         // Listado de series completas / finalizadas
         const completedSeriesData = [
+            { id: 'organize_isler_karun_hazinesi', title: 'Organize İşler: Karun Hazinesi', status: 'finalizada', episodes: 1, link: 'https://t.me/+NrkQjWhVgKRhMGE5', poster: baseUrl + 'Orga.jpg' },
+            { id: 'haysiyet', title: 'Haysiyet', status: 'finalizada', episodes: 13, link: 'https://t.me/+n6KEVjucVPM1ZjVh', banner2Link: 'https://t.me/+k0r7HsX3zPdjYWEx', poster: baseUrl + 'haysiyet.jpg' },
             { id: 'seni_taniyorum', title: 'Seni Tanıyorum', status: 'finalizada', statusLabel: 'Español', episodes: 8, link: 'https://t.me/+bcFx8EwAy_tkYTZh', poster: baseUrl + 'te.jpg' },
             { id: 'platonik_mavi_dolunay_otel', title: 'Platonik: Mavi Dolunay Otel', status: 'finalizada', episodes: 8, link: 'https://t.me/+D7kflm3Wp4M0ZTIx', poster: baseUrl + 'pl.jpg' },
             { id: 'sevdigimsensin2', title: 'Sevdigim sensin T2', status: 'finalizada', episodes: 15, link: 'https://t.me/+O4XoZp7yW002NTZh', banner2Link: 'https://t.me/+nZ1OxjeKFJc0Nzcx', poster: baseUrl + 'sevdigimsensin2.jpg' },
@@ -422,17 +423,19 @@
             { id: 'abi2', title: 'ABI T2', status: 'finalizada', episodes: 5, link: 'https://t.me/+oRSGcPqWYjI5NTAx', poster: baseUrl + 'abi.jpg' },
             { id: 'mercankosk', title: 'Mercan Kosk', status: 'finalizada', episodes: 7, link: 'https://t.me/+SgkFOzeAQk0yNTZh', poster: baseUrl + 'mercankosk.jpg' },
             { id: 'doganinkanunu', title: 'Doganin Kanunu T1', status: 'finalizada', episodes: 13, link: 'https://t.me/+YhgLoH6sie45NDMx', poster: baseUrl + 'doganinkanunu.jpg' },
-            { id: 'esrefruya1', title: 'ESREF RUYA T1', status: 'finalizada', episodes: 13, link: 'https://t.me/+TDV2r4oXvd8yYjA5', poster: baseUrl + 'esrefruya1.jpg' },
-            { id: 'esrefruya2', title: 'ESREF RUYA T2', status: 'finalizada', episodes: 34, link: 'https://t.me/+QCxp935kiVVhNzQx', poster: baseUrl + 'esrefruya2.jpg' },
+            { id: 'esrefruya1', title: 'Esref Ruya T1', status: 'finalizada', episodes: 13, link: 'https://t.me/+TDV2r4oXvd8yYjA5', poster: baseUrl + 'esrefruya1.jpg' },
+            { id: 'esrefruya2', title: 'Esref Ruya T2', status: 'finalizada', episodes: 34, link: 'https://t.me/+QCxp935kiVVhNzQx', poster: baseUrl + 'esrefruya2.jpg' },
             { id: 'halef1', title: 'Halef T1', status: 'finalizada', episodes: 35, link: 'https://t.me/+plbLK3zPUuNlYTZh', poster: baseUrl + 'halef1.jpg' },
             { id: 'tasacakbudeniz', title: 'Tasacak Bu Deniz T1', status: 'finalizada', episodes: 31, link: 'https://t.me/+KqZmk_32HQ1lMmMx', poster: baseUrl + 'tasacakbudeniz1.jpg' },
-            { id: 'yeralti', title: 'YERALTI T1', status: 'finalizada', episodes: 16, link: 'https://t.me/+1QlrMYUwhCViMGUx', poster: baseUrl + 'yeralti1.jpg' },
-            { id: 'sevdiginsensin1', title: 'SEVDIGIN SENSIN T1', status: 'finalizada', episodes: 15, link: 'https://t.me/+LlXBxpfADgxkYzgx', poster: baseUrl + 'sevdigimsensin1.jpg' },
+            { id: 'yeralti', title: 'Yeralti T1', status: 'finalizada', episodes: 16, link: 'https://t.me/+1QlrMYUwhCViMGUx', poster: baseUrl + 'yeralti1.jpg' },
+            { id: 'sevdiginsensin1', title: 'Sevdigim Sensin T1', status: 'finalizada', episodes: 15, link: 'https://t.me/+LlXBxpfADgxkYzgx', poster: baseUrl + 'sevdigimsensin1.jpg' },
             { id: 'sahipsizler1', title: 'Sahipsizler T1', status: 'finalizada', episodes: 28, link: 'https://t.me/+lxtlGo_JTiswNTE5', poster: baseUrl + 'SAHI.jpg' }
         ];
 
         // Películas: audioType puede ser 'español', 'subtitulada' o 'Turco'
         const moviesData = [
+            { id: 'merve_kult', title: 'Merve Kült', audioType: 'español', link: 'https://t.me/+CAHPPGIqPAQ0NGE5', poster: baseUrl + 'Mer.jpg' },
+            { id: 'aaahh_belinda', title: 'Aaahh Belinda', audioType: 'español', link: 'https://t.me/+t9cVIa4RcFU0MzAx', poster: baseUrl + 'ah.jpg' },
             { id: 'mavi_magara', title: 'Mavi Mağara', audioType: 'español', link: 'https://t.me/+6V7xIdNnUoE5MjBh', poster: baseUrl + 'cu.jpg' },
             { id: 'metruk_adam', title: 'Metruk Adam', audioType: 'español', link: 'https://t.me/+IraYmvL5d0QwZjQx', poster: baseUrl + 'UN.jpg' },
             { id: 'ozel_ders', title: 'Özel Ders', audioType: 'español', link: 'https://t.me/+4Ts70khEwb44Njcx', poster: baseUrl + 'CLA.jpg' },
