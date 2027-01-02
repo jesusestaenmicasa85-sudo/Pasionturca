@@ -374,10 +374,14 @@
         }
         document.body.addEventListener('click', unlockAudio, { once: true });
 
-        // Series en emisión:
+    // Series en emisión:
         // - banner1Link: enlace del capítulo más actual ("Nuevo capítulo")
         // - banner2Link: enlace del canal de capítulos anteriores ("Capítulos anteriores")
         const seriesData = [
+            // Series nuevas agregadas
+            { id: 'bir_yanim_uskup', title: 'Bir Yanim Uskup', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+Bx_YH94yJE9iZTMx', banner2Link: 'https://t.me/+', poster: baseUrl + 'Bir.jpg' },
+            { id: 'hamal', title: 'Hamal', status: 'emision', episodes: 1, banner1Link: 'https://t.me/+nFDfGZfS_L8zODMx', banner2Link: 'https://t.me/+', poster: baseUrl + 'Hamal.jpg' },
+
             // Series principales en el orden prioritario solicitado
             { id: 'uzaksehir', title: 'Uzak Şehir T3', status: 'emision', episodes: 16, banner1Link: 'https://t.me/+8r2o0XXoBCtiZWRh', banner2Link: 'https://t.me/+H7k3D6FAwug2MGYx', poster: baseUrl + 'uzaksehir3.jpg' },
             { id: 'esreftek', title: 'Esref Tek', status: 'emision', episodes: 3, banner1Link: 'https://t.me/+DA7cEByISEoyNDE5', banner2Link: 'https://t.me/+3b0R9PJtgFc5MDFh', poster: baseUrl + 'Esref.jpg' },
